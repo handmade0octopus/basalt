@@ -72,6 +72,22 @@ constexpr int kMaxWindow = kMaxT;   // rows one session's decode window verifies
 // its end, so the layers' rows, the router's and the head's live once a card, sized for a batch window, and a session
 // keeps only what lives with its conversation (its logits and drafter rows: fixed regions of the pool).
 struct WindowRows {
+    // Bounded, shared across leaders. A participant clears every graph
+    // referencing its fixed KV and compression addresses before teardown.
+    struct PairHeads {
+        const void* session[2]{};
+        int size[2]{};
+        unsigned visits=0;
+        cudaGraphExec_t layer[40]{};
+        void clear() {
+            for (auto e:layer) if (e) cudaGraphExecDestroy(e);
+            *this=PairHeads{};
+        }
+    } pairs[9];
+    unsigned pair_seen[5][5]{};
+    void forget(const void* s) {
+        for (auto& p:pairs) if (p.session[0]==s || p.session[1]==s) p.clear();
+    }
     int dev = 0;
     std::vector<void*> dev_allocs, host_allocs;
     float *x = nullptr, *x2 = nullptr, *cur = nullptr, *normed = nullptr, *attn_out = nullptr, *moe_out = nullptr,
@@ -89,6 +105,7 @@ struct WindowRows {
     int hand_next = 0;
     ~WindowRows() {
         core::OnDevice here(dev);
+        for (auto& p:pairs) p.clear();
         for (void* p : dev_allocs) cudaFree(p);
         for (void* p : host_allocs) cudaFreeHost(p);
     }

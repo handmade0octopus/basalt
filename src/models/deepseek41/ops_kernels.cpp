@@ -1,6 +1,7 @@
 // src/models/deepseek41/ops_kernels.cpp - KernelOps setup, cache save and restore, batch opening and position staging.
 #include "models/deepseek41/ops_kernels_internal.hpp"
 #include "models/deepseek41/tp_routes.hpp"
+#include "models/deepseek41/tp_heads.hpp"
 #include "basalt/adapter/apply.hpp"
 #include "basalt/core/alloc_granule.hpp"
 #include "basalt/core/vmm.hpp"
@@ -385,6 +386,8 @@ bool KernelOps::stage_token(int64_t pos, int T, void* stream, std::string& err) 
         tier_->grow();
     }
     if (!ensure_tier(err)) return false;
+    // Graph replay overwrites peer KV staging without re-entering decode().
+    if (auto* heads=m_.tp_heads()) heads->decoding();
     commit_window(pos, stream);
     if (T > 1) {
         win_pos0_ = pos;

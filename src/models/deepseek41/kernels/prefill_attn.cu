@@ -360,6 +360,7 @@ void launch_fused(const MqaArgs& a, bool sparse, cudaStream_t s) {
 // Copy only the visible keys for each decode row. Run on the cache owner:
 // its VMM-backed pages are private, the destination is a peer cudaMalloc.
 // Keep the original order and all masked slots so the MMA reductions agree.
+template<bool Rings>
 __global__ void tp_gather_keys(MqaBatchArgs a, uint8_t* win, uint8_t* comp, int* pos, int* sel) {
     const int r = blockIdx.y, j = blockIdx.x, i = threadIdx.x;
     const auto& sg = a.seg[a.row_seg[r]];
@@ -368,9 +369,20 @@ __global__ void tp_gather_keys(MqaBatchArgs a, uint8_t* win, uint8_t* comp, int*
     if (!j && !i) {
         pos[r] = a.qpos[r];
         int* d = pos + kAttnMaxRows + 4*r;
-        d[0] = p[0]; d[1] = 0; d[2] = n; d[3] = a.n_sel;
+        d[0] = p[0]; d[1] = Rings?p[a.pos_stride]:0; d[2] = n; d[3] = a.n_sel;
     }
-    if (j < kAttnWindow) {
+    constexpr int count=Rings?kWindowSlots:kAttnWindow;
+    if (j < count) {
+        if constexpr (Rings) {
+            // Each session has a physical 136-slot FP8 ring. The per-row
+            // positions above retain the original wrap and visibility.
+            if (r>=a.n_segs) return;
+            const auto* src=static_cast<const uint8_t*>(a.seg[r].win);
+            auto* dst=win+r*count*kWinRowBytes;
+            for (int k=j*32+i;k<count*kWinRowBytes/16;k+=count*32)
+                reinterpret_cast<uint4*>(dst)[k]=reinterpret_cast<const uint4*>(src)[k];
+            return;
+        }
         if (j >= n) return;
         int slot = (p[a.pos_stride] + j) % a.win_cap;
         if (slot < 0) slot += a.win_cap;
@@ -379,10 +391,10 @@ __global__ void tp_gather_keys(MqaBatchArgs a, uint8_t* win, uint8_t* comp, int*
         for (int k=i; k<kWinRowBytes/16; k+=32)
             reinterpret_cast<uint4*>(dst)[k] = reinterpret_cast<const uint4*>(src)[k];
     } else {
-        const int ix = r*a.n_sel + j-kAttnWindow;
+        const int ix = r*a.n_sel + j-count;
         const int id = a.sel[ix];
         const bool visible = id >= 0 && id < p[3*a.pos_stride];
-        if (!i) sel[ix] = visible ? j-kAttnWindow : -1;
+        if (!i) sel[ix] = visible ? j-count : -1;
         if (visible && i < kCompRowBytes/16) {
             auto* dst = comp + ix*kCompRowBytes;
             auto* src = static_cast<const uint8_t*>(sg.comp) + (size_t) id*kCompRowBytes;
@@ -391,8 +403,13 @@ __global__ void tp_gather_keys(MqaBatchArgs a, uint8_t* win, uint8_t* comp, int*
     }
 }
 
-void tp_decode_keys(const MqaBatchArgs& a, uint8_t* win, uint8_t* comp, int* pos, int* sel, void* stream) {
-    tp_gather_keys<<<dim3(kAttnWindow+a.n_sel,a.n_rows),32,0,(cudaStream_t)stream>>>(a,win,comp,pos,sel);
+void tp_decode_keys(const MqaBatchArgs& a, uint8_t* win, uint8_t* comp, int* pos, int* sel, void* stream, bool rings) {
+    // A null destination for the selection refreshes just the window.
+    // Keep a.n_sel intact: it also sets the peer's compressed row limit.
+    if (rings)
+        tp_gather_keys<true><<<dim3(kWindowSlots+(sel?a.n_sel:0),a.n_rows),32,0,(cudaStream_t)stream>>>(a,win,comp,pos,sel);
+    else
+        tp_gather_keys<false><<<dim3(kAttnWindow+(sel?a.n_sel:0),a.n_rows),32,0,(cudaStream_t)stream>>>(a,win,comp,pos,sel);
     check("tp_decode_keys");
 }
 

@@ -1,6 +1,7 @@
 // src/models/deepseek41/session_prompt.cpp - Session prompt prefill: chunks, images, embeddings, the prompt path open and close, and the feature taps.
 #include "models/deepseek41/session_internal.hpp"
 #include "models/deepseek41/tp_routes.hpp"
+#include "basalt/core/trial_plan.hpp"
 
 #include <chrono>
 
@@ -84,6 +85,16 @@ model::Result Session::prefill_chunk(const model::PrefillRequest& r) {
                     lend_tiers();
                     if (!make_prefill_fit(workspace, err)) return prompt_no_room(err);
                 }
+            }
+            // Reuse the short read's normal weight transfers to
+            // populate new decode slots once the workspace and KV fit.
+            if (auto* routes=m_.tp_routes()) {
+                // A private plan covers the prompt as well as the first
+                // target window. A frozen trial must not seed new slots.
+                routes->trial(core::trial::tensor_plan());
+                if (short_prompt_ && routes->grow_on_read(r.pos) && !r.more &&
+                    prefill_->capacity()>=prefillp::kShortChunk && !routes->prepare_decode(0,err,true,true))
+                    return prompt_failed(err);
             }
             const auto t1 = timed ? Wall::now() : Wall::time_point{};
             if (split_) prefill_->open_split_shares(plan_tokens, /*allow_skip=*/r.rows_after >= 0);

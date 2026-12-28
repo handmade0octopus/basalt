@@ -284,6 +284,37 @@ Flow Runtime::dispatch() {
         stats_tick(true);   // the cards' expert slots moved
         return Flow::next;
     }
+    // BTP <scratch budget><overlap|graph|balanced fetch><rows><placement>[active workers[queue mask[policy]]].
+    // Two-writer trials: bit 1 keeps rare lone misses on CPU, bit 2 prices incremental draft rows at 80%.
+    // Placement 4 freezes the permutation for paired trials. Private
+    // native trials only, after all decode and speculative work has joined.
+    if (line.rfind("BTP ",0)==0) {
+        const char* enabled=std::getenv("BASALT_DS41_POLICY_TEST");
+        const char* full=std::getenv("BASALT_DS41_TP_ROUTES");
+        const auto pool=std::getenv("BASALT_DS41_TP_POOL");
+        const bool misses=line.size()==12 && line[11]>='0' && line[11]<='3';
+        const bool mask=(line.size()==11 || misses) && line[10]>='0' && line[10]<='7';
+        const bool workers=(line.size()==10 || mask) && pool && std::strcmp(pool,"1")==0 &&
+            (line.substr(8,2)=="18" || line.substr(8,2)=="22" || line.substr(8,2)=="26" || line.substr(8,2)=="30");
+        if (!enabled || enabled[0]!='1' || enabled[1] || !full || full[0]!='1' || full[1] ||
+            batch_on() || asleep || bs.empty() || slot_session(0).split_pipeline_capable() ||
+            slot_session(0).max_window()<=1 || o.reproducible || (line.size()!=8 && !workers) ||
+            line[4]<'0' || line[4]>'6' || line[5]<'0' || line[5]>'7' ||
+            line[6]<'0' || line[6]>'6' || line[6]=='1' || line[7]<'0' || line[7]>'6') {
+            std::printf("ERR BTP unavailable\n");
+        } else {
+            core::trial::tensor.store(0x10000u+(line[4]-'0')+16*(line[5]-'0')+
+                                     256*(line[6]-'0')+4096*(line[7]-'0')+
+                                      (workers?((line[8]-'0')*10+line[9]-'0')*0x20000u:0)+
+                                      (mask?((8u+line[10]-'0')<<24):0)+
+                                      (misses?((unsigned)(line[11]-'0')<<28):0));
+            std::fprintf(stderr,"basalt pilot: %s\n",line.c_str());
+            std::fflush(stderr);
+            std::printf("%s\n",line.c_str());
+        }
+        std::fflush(stdout);
+        return Flow::next;
+    }
     // BPLAN <GPU first 0/1><rows 1..3><small helpers 0..2><freeze 0/1>[refresh hardware rates 0/1]
     // A sixth digit selects a CPU partition trial. No switches during an active batch.
     if (line.rfind("BPLAN ", 0) == 0) {

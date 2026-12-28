@@ -2,13 +2,14 @@
 #include "models/deepseek41/ops_kernels_internal.hpp"
 #include "basalt/core/trial_plan.hpp"
 #include "models/deepseek41/tp_routes.hpp"
+#include "models/deepseek41/prefill.hpp"
 
 namespace basalt::models::deepseek41 {
 
 // The routed experts of a window. The tier is asked once per distinct expert of the window; each card runs what it holds
 // over every row that routed to it, the CPU does the same for the rest.
 bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, float* shared_out, void* stream,
-                          std::string& err) {
+                          std::string& err, void* rows_ready, int segments) {
     const int tl = il - tier_lo_;   // the card's tier knows its layers from 0
     const ExpertLayer& el = m_.pack().experts[(size_t) il];
     const int K = g_.n_used;
@@ -26,6 +27,10 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
         return false;
     }
     cudaStream_t st = (cudaStream_t) stream;
+    auto* routes=m_.tp_routes();
+    using Clock=std::chrono::steady_clock;
+    static const bool survey=std::getenv("BASALT_DS41_TP_SURVEY")!=nullptr;
+    const bool measure=routes && survey;
     // Submit pending copies before arming the next share. Flush the primary stream first so a deferred peer wait
     // overlaps the already-queued head graph of this layer.
     core::PeerExperts* peer = tier_->peer_for(tl);   // the card that holds this layer's second-card homes
@@ -41,7 +46,9 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
         if (!peer->arm(limited, h_x_, T, K, core::policy::peer_groups(T), err)) return false;
         armed.peer = peer;
     }
+    const auto begin=measure?Clock::now():Clock::time_point{};
     await_ids(st, T * K);
+    const auto landed=measure?Clock::now():Clock::time_point{};
     // the window's distinct experts, each with its entries in row order (start: the entries' ranges, CSR)
     int32_t uniq[core::ExpertTier::kMaxK];
     int nu = 0;
@@ -69,15 +76,16 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
     }
     core::ExpertTier::Lookup lk;
     if (!tier_->lookup(tl, uniq, nu, lk, err)) return false;
-    auto* routes=m_.tp_routes();
     // An interrupted long read may yield to another slot. Restore the exact
     // resident permutation before the first decode lookup can change it.
-    if (routes && !routes->prepare_decode(il,err)) return false;
-    const int admit=routes?routes->select(il,*tier_,lk,start):-1;
+    if (routes && !il && !routes->decode_trial(core::trial::tensor_plan(),*tier_,err)) return false;
+    if (routes && !routes->prepare_decode(il,err,!il && m_.shared_prefill() &&
+                                           m_.shared_prefill()->capacity()>=prefillp::kShortChunk)) return false;
+    const int admit=routes?routes->select(il,*tier_,lk,start,segments):-1;
     const int n_fetched = routes?0:tier_->fetch_rows(tl, lk, start);
     bool cpu = false, reading = false, on_peer = false;
     for (int i = 0; i < nu; ++i) {
-        cpu = cpu || (!lk.dev[i] && !lk.peer[i] && !lk.reading[i] && !lk.dropped[i]);
+        if (!lk.dev[i] && !lk.peer[i] && !lk.reading[i] && !lk.dropped[i]) cpu=true;
         reading = reading || lk.reading[i];
         on_peer = on_peer || lk.peer[i];
     }
@@ -266,7 +274,8 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
         return true;
     };
     if (routes) {
-        if (!routes->decode(il,T,lk,start,tok,row,act_buf,ex_scr_,ex_rows_,st,err,admit)) return false;
+        if (!routes->decode(il,T,lk,start,tok,row,act_buf,ex_scr_,ex_rows_,st,err,admit,
+                            static_cast<cudaEvent_t>(rows_ready))) return false;
     } else if (per_expert) {
         if (!dispatch_v8(false, ex_plan_)) {
             if (n_fetched) tier_->release_fetch(st);
@@ -337,7 +346,15 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
         overlap_ok = fn(ctx);
     }
     // the CPU's share ran while the GPU works; its rows land in their rows
+    const auto submitted=measure?Clock::now():Clock::time_point{};
     if (cpu) join.now();
+    if (measure) {
+        const auto end=Clock::now();
+        using Micro=std::chrono::microseconds;
+        routes->elapsed(il,std::chrono::duration_cast<Micro>(landed-begin).count(),
+                        std::chrono::duration_cast<Micro>(submitted-landed).count(),
+                        std::chrono::duration_cast<Micro>(end-submitted).count());
+    }
     if (reading) {
         if (!tier_->run_reading_cpu(tl, h_x_, lk, start, tok, row, h_rows_, err)) return false;
     }

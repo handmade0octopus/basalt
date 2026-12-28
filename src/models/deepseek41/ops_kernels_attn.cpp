@@ -233,7 +233,17 @@ bool KernelOps::attn_rows(int il, int n_segs, KernelOps* const* seg, const int* 
                 ba.row_local[row0[i] + t] = (uint8_t) t;
             }
         }
-        if (auto* heads=m_.tp_heads()) return heads->decode(il,ba,xq2_,out,stream,err);
+        if (auto* heads=m_.tp_heads()) {
+            // A two-session TP window runs layers 0..39 in order. Until
+            // either source changes, the same segment rows see exactly the
+            // preceding layer's selected IDs, KV and visibility limits.
+            // Always reload at a source layer, including the first in a
+            // new window. The sliding ring itself changes at every layer.
+            const bool same=n_segs==2 && m_.tp_routes() && il>0 && ratio && !indexing && !compressing &&
+                index_source(il)>=0 && index_source(il)==index_source(il-1) && ks>=0 && kv_source(il-1)==ks &&
+                g_.compress_ratio[(size_t)il-1]==ratio;
+            return heads->decode(il,ba,xq2_,out,stream,err,same);
+        }
         sparse_mqa_batch(ba, kMaxT, mws_, stream);
     }
 

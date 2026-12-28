@@ -272,6 +272,17 @@ bool Runtime::batch_round() {
         rows.resize(slots_in.size());
         confident = false;
         const BSlot& s0 = bs[(size_t) slots_in[0]];
+        const int tensor_rows=core::trial::tensor_rows();
+        if (tensor_rows && use_dcost && n_local==2 && total_act==2 && cap>=2) {
+            per_slot_cap=std::min(tensor_rows,cap/2);
+            for (int i=0;i<n_local;++i) {
+                wins[i].cost_planned=true;
+                wins[i].confident=true;
+                slot_window_begin(slots_in[i],wins[i],per_slot_cap);
+                rows[i]=wins[i].T;
+            }
+            return;
+        }
         // Limit only proposal length. Always advance the target and keep its
         // committed draft features current so drafting resumes on the next
         // smaller round, even when another group is still on the second card.
@@ -304,7 +315,9 @@ bool Runtime::batch_round() {
                 for (int k = 0; k < lim; ++k) joint[(size_t) i].push_back(all *= bpolicy->chance_rate(sl.dprob[k]));
             }
             const auto trim_rows = [&](int r) { return sess0.window_rows_class(r); };
-            const std::vector<int> share = dcost.shares(joint, most, cap, trim_rows);
+            const unsigned trial = total_act == 2 && n_local == 2 ? (core::trial::tensor_plan() >> 28) & 3 : 0;
+            const double marginal = (trial & 2) ? 0.8 : 1.0;
+            const std::vector<int> share = dcost.shares(joint, most, cap, trim_rows, marginal);
             per_slot_cap = most;
             for (int i = 0; i < n_local; ++i) {
                 wins[(size_t) i].confident = true;
@@ -629,6 +642,11 @@ bool Runtime::batch_round() {
     const bool dcost_on = !any_reading && use_draft_cost(slot_session(act[0]), n_act);
     if (dcost_on) {
         const std::pair<int, int> ex = slot_session(act[0]).routed_experts();
+        static const bool early=[] {
+            const auto* v=std::getenv("BASALT_DS41_TP_CALIBRATE");
+            return v && *v=='1' && !v[1];
+        }();
+        dcost.early_fit(early && n_act==2 && ex.first==384 && ex.second==6);
         dcost.set_experts(ex.first, ex.second);
     }
     // DraftCost prices each draft row against a single-window t(R) = a + b R + c U(R) model (pruning down to 1 row/slot
@@ -856,6 +874,10 @@ bool Runtime::batch_round() {
     // (a round that reads prompt rows is not the steady state the group means follow: they stay out of them)
     if (bandits && n_act > 1 && !any_reading) gpolicy.observe_round(round_win_rows, round_win_ms);
     const double round_ms = std::chrono::duration<double, std::milli>(Clock::now() - round0).count();
+    if (split_timing() && n_act==2 && !any_reading && dcost_on)
+        std::fprintf(stderr,"basalt pilot: TP verify %d tokens %d target_us %lld draft_us %lld round_us %lld\n",
+                     round_win_rows,round_tokens,(long long)(round_win_ms*1000),(long long)(round_draft_ms*1000),
+                     (long long)(round_ms*1000));
     if (bandits) spolicy.observe(round_tokens, round_ms);
     if (dcost_on && n_act > 1 && round_draft_ms > 0.0) dcost.observe_draft(round_draft_ms);
     return true;

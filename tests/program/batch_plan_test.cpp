@@ -675,6 +675,37 @@ int run_batch_plan_test() {
         check(retried && !drop.draft(4), "SpecPolicy: lone slot during a retry closes it cleanly");
     }
 
+    {   // A short TP2 calibration still needs both valid timing and a useful spread of widths.
+        basalt::program::serve::DraftCost fast, ordinary;
+        for (auto* dc : {&fast, &ordinary}) dc->set_experts(384, 6);
+        fast.early_fit(true);
+        const Joint prompt(2, std::vector<double>(8, 0.9));
+        for (int i=0;i<8;++i) {
+            const auto share=fast.shares(prompt,9,64);
+            check(share[0]+share[1]<=8, "DraftCost: bounded initial probe");
+            fast.observe(6,46.);
+            ordinary.observe(6,46.);
+        }
+        fast.observe(2,0.);
+        check(!fast.ready(), "DraftCost: repeated widths do not identify a slope");
+        fast.observe(2,24.);
+        ordinary.observe(2,24.);
+        check(fast.ready() && !ordinary.ready() && fast.predict(8)>fast.predict(2),
+              "DraftCost: early fit is opt-in and reflects measured cost");
+    }
+    {
+        basalt::program::serve::DraftCost dc;
+        for (int i=0;i<40;++i) dc.observe(2+i%8,16.0+4.0*(2+i%8));
+        // At 16+4R ms the third proposal needs probability 0.2853,
+        // 0.3388 or 0.3872 at marginal prices 0.8, 1.0 or 1.2.
+        const std::vector<std::vector<double>> joint{{.36,.31,.1},{.35,.30,.1}};
+        const auto base=dc.shares(joint,4,8);
+        check(dc.ready() && base==dc.shares(joint,4,8,{},1.0), "DraftCost: unchanged default");
+        const auto cheaper=dc.shares(joint,4,8,{},.8), dearer=dc.shares(joint,4,8,{},1.2);
+        check(cheaper==Rows({3,3}) && base==Rows({2,2}) && dearer==Rows({1,1}),
+              "DraftCost: price only the incremental rows");
+        check(dc.shares(joint,4,3,{},.8)==Rows({2,1}), "DraftCost: marginal trials respect row cap");
+    }
     {   // DraftCost: MoE unique-expert cost model prunes low-confidence drafts down to 1 row/slot without a floor
         basalt::program::serve::DraftCost dc;
         dc.set_experts(384, 8);

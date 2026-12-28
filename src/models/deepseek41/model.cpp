@@ -964,6 +964,17 @@ model::Result DsModel::attach(const model::LoadRequest&, std::vector<std::unique
     if (routes_) {
         if (shared_tier_.empty() || !shared_tier_[0].tier)
             return {model::Status::Error,"deepseek41 TP routes: RAM tier missing"};
+        // All prompt and decode products use TpRoutes or the CPU. Its pinned
+        // sources stay owned by the tier, including through live reserve changes.
+        const char* retire=std::getenv("BASALT_DS41_TP_RETIRE");
+        if (retire && std::strcmp(retire,"1")==0) {
+            core::OnDevice here(card_device(0));
+            auto& tier=*shared_tier_[0].tier;
+            const auto old=tier.slots();
+            if (!tier.retire_frozen_copies())
+                return {model::Status::Error,"deepseek41 TP routes: cannot release frozen copies"};
+            basalt::log::info("basalt pilot","TP retired %lld duplicate slots",(long long)old);
+        }
         if (!routes_->attach(*shared_tier_[0].tier,prompt_dims(),err)) return {model::Status::Error,err};
     } else if (cards() == 1 && !shared_tier_.empty() && shared_tier_[0].tier)
         warm_cpu_prefill_rates(*this, *shared_tier_[0].tier, card_device(0), tier_lo(0), tier_layers(0));
