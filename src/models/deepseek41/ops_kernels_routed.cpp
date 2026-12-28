@@ -1,5 +1,7 @@
 // src/models/deepseek41/ops_kernels_routed.cpp - KernelOps routed and shared experts: window lookup, id waits and the shared-expert graphs.
 #include "models/deepseek41/ops_kernels_internal.hpp"
+#include "basalt/core/trial_plan.hpp"
+#include "models/deepseek41/tp_routes.hpp"
 
 namespace basalt::models::deepseek41 {
 
@@ -67,7 +69,12 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
     }
     core::ExpertTier::Lookup lk;
     if (!tier_->lookup(tl, uniq, nu, lk, err)) return false;
-    const int n_fetched = tier_->fetch_rows(tl, lk, start);
+    auto* routes=m_.tp_routes();
+    // An interrupted long read may yield to another slot. Restore the exact
+    // resident permutation before the first decode lookup can change it.
+    if (routes && !routes->prepare_decode(il,err)) return false;
+    const int admit=routes?routes->select(il,*tier_,lk,start):-1;
+    const int n_fetched = routes?0:tier_->fetch_rows(tl, lk, start);
     bool cpu = false, reading = false, on_peer = false;
     for (int i = 0; i < nu; ++i) {
         cpu = cpu || (!lk.dev[i] && !lk.peer[i] && !lk.reading[i] && !lk.dropped[i]);
@@ -92,10 +99,20 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
     // the experts still being read from the file follow it
     core::JoinWord jw;
     CpuJoin join;
-    if (cpu) {
+    // Each split stage has a separate plan and stream, but both drivers acquire the same CPU pool.
+    // Queue the GPU work before contending for that pool on wide windows.
+    static const bool gpu_first = std::getenv("BASALT_DS41_GPU_FIRST") &&
+                                  std::atoi(std::getenv("BASALT_DS41_GPU_FIRST")) == 1;
+    const bool late = core::trial::gpu_first(gpu_first) && cpu && !reading && !peer && !per_expert && m_.cards() == 2 && T >= 8;
+    if (late && core::trial::current()) {
+        static thread_local int launches = 0;
+        if (++launches % 512 == 1) basalt::log::info("basalt pilot", "GPU first %d rows %d", launches, T);
+    }
+    const auto start_jobs = [&] {
         tier_->start_cpu_rows(tl, h_x_, lk, start, tok, row, h_rows_);
         join.tier = tier_.get();
-    }
+    };
+    if (cpu && !late) start_jobs();
 
     // the GPU's share: the experts the VRAM tier holds; the fetched ones in a second plan, once their copies landed.
     // Pack only active words: [ptr(2*ng) | start(ng+1) | ng(1) | dst(ne) | tok(ne)]. ptr starts at offset 0 (8-byte
@@ -248,7 +265,9 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
         }
         return true;
     };
-    if (per_expert) {
+    if (routes) {
+        if (!routes->decode(il,T,lk,start,tok,row,act_buf,ex_scr_,ex_rows_,st,err,admit)) return false;
+    } else if (per_expert) {
         if (!dispatch_v8(false, ex_plan_)) {
             if (n_fetched) tier_->release_fetch(st);
             return false;
@@ -291,6 +310,7 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
     }
     // the second card's fetched experts run once their copies land, long after these launches
     if (peer && !peer->run_fetched(err)) return false;
+    if (late) start_jobs();
     // the sum goes out now, behind the word the host writes once the CPU's and the second card's rows landed: its
     // launch and the next layer's are off the path from the last rows to the sum
     WindowRowPtrs rp{};
@@ -321,7 +341,7 @@ bool KernelOps::routed_shared_window(int il, int T, const float* w, float* out, 
     if (reading) {
         if (!tier_->run_reading_cpu(tl, h_x_, lk, start, tok, row, h_rows_, err)) return false;
     }
-    if (cpu || reading) tier_->promote(tl, lk);
+    if (!routes && (cpu || reading)) tier_->promote(tl, lk);
     // When direct P2P signaling orders the primary weighted sum and gap event behind the peer scatter, return before
     // spinning on the peer stream so the host queues the next layer's head graph while both cards finish this layer;
     // the next layer's prepare_for_copy_pump (or end_window) drains the peer stream before reusing staging or slots.
@@ -365,6 +385,7 @@ void KernelOps::await_ids(cudaStream_t st, int n_ids) {
 // With `shared_out` set, the head has queued the shared expert, and the weighted sum adds its result.
 bool KernelOps::routed_run(int il, const float* w, float* out, float* shared_out, void* stream,
                 std::string& err) {
+    if (m_.tp_routes()) return routed_shared_window(il,1,w,out,shared_out,stream,err);
     const int tl = il - tier_lo_;   // the card's tier knows its layers from 0
     const ExpertLayer& el = m_.pack().experts[(size_t) il];
     const int K = g_.n_used;
@@ -652,6 +673,7 @@ bool KernelOps::routed_run(int il, const float* w, float* out, float* shared_out
 }
 
 bool KernelOps::shared_impl(int il, int T, const float* x, float* out, void* stream, std::string& err) {
+    if (m_.tensor_pair()) return m_.tp_project(il, true, false, x, out, T, stream, err);
     auto W = [&](const char* s) { return m_.tensor(il, s); };
     const DevTensor *gt = W("ffn_gate_shexp.weight"), *up = W("ffn_up_shexp.weight"), *dn = W("ffn_down_shexp.weight");
     if (!gt || !up || !dn) {

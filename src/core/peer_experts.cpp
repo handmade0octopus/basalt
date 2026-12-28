@@ -4,6 +4,7 @@
 #include "basalt/core/gpu_mem_info.hpp"
 #include "basalt/core/load_progress.hpp"
 #include "basalt/core/peer_experts.hpp"
+#include "basalt/core/vmm.hpp"
 #include "basalt/core/window_clock.hpp"
 
 #include "basalt/kernels/cpu/expert_layout.hpp"
@@ -319,7 +320,17 @@ uint64_t PeerExperts::room() const {
 
 bool PeerExperts::open_slots(const std::vector<int64_t>& slot_bytes, std::string& err) {
     On on(device_);
-    if (!cache_.open_sized(slot_bytes, n_layers_, n_expert_, err)) return false;
+    if (!cache_.open_sized(slot_bytes, n_layers_, n_expert_, err)) {
+        // A peer-visible cudaMalloc can fail well below available memory. These
+        // slots are used on their owning GPU only, just as in fill() below.
+        if (err.rfind("ExpertCache: cudaMalloc(", 0) != 0 ||
+            err.find("out of memory") == std::string::npos || !vmm::supported()) return false;
+        basalt::log::warn("basalt", "peer %d: %s; retrying with device-local VMM", device_, err.c_str());
+        err.clear();
+        cache_.set_segment_bytes(512ll << 20);
+        if (!cache_.open_sized(slot_bytes, n_layers_, n_expert_, err)) return false;
+        basalt::log::info("basalt", "peer %d: %zu slots backed with device-local VMM", device_, slot_bytes.size());
+    }
     return ck(cudaDeviceSynchronize(), "slots", err);
 }
 

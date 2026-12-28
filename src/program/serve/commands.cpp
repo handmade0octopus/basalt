@@ -1,9 +1,12 @@
 // src/program/serve/commands.cpp - scheduling and protocol command dispatch.
 #include "park_due.hpp"
+#include "basalt/core/trial_plan.hpp"
 #include "state.hpp"
 #include "sleep_order.hpp"
 #include "trace_reply.hpp"
 #include "../cli/tokens.hpp"
+
+#include <cstdlib>
 
 namespace basalt::program::serve {
 
@@ -279,6 +282,44 @@ Flow Runtime::dispatch() {
         if (!verr.empty()) std::printf("ERR %s\n", verr.c_str());
         std::fflush(stdout);
         stats_tick(true);   // the cards' expert slots moved
+        return Flow::next;
+    }
+    // BPLAN <GPU first 0/1><rows 1..3><small helpers 0..2><freeze 0/1>[refresh hardware rates 0/1]
+    // A sixth digit selects a CPU partition trial. No switches during an active batch.
+    if (line.rfind("BPLAN ", 0) == 0) {
+        const char* enabled = std::getenv("BASALT_DS41_POLICY_TEST");
+        if (!enabled || enabled[0] != '1' || enabled[1] || batch_on() || asleep || bs.empty() ||
+            !slot_session(0).split_pipeline_capable() || slot_session(0).max_window() <= 1 ||
+            line.size() < 10 || line.size() > 12 || (line.size() >= 11 && line[10] != '0' && line[10] != '1') ||
+            (line.size() == 12 && (line[11] < '0' || line[11] > '3')) ||
+            line[6] < '0' || line[6] > '1' || line[7] < '1' || line[7] > '3' ||
+            line[8] < '0' || line[8] > '2' || line[9] < '0' || line[9] > '1') {
+            std::printf("ERR BPLAN unavailable\n");
+        } else {
+            const unsigned refresh = line.size() >= 11 && line[10] == '1' ? 64 : 0;
+            const unsigned pool = line.size() == 12 ? unsigned(line[11]-'0') << 7 : 0;
+            core::trial::plan.store(pool + refresh + (line[6]-'0')*32 + (line[7]-'0')*8 + (line[8]-'0'+1)*2 + line[9]-'0');
+            std::fprintf(stderr, "basalt pilot: %s\n", line.c_str());
+            std::fflush(stderr);
+            std::printf("%s\n", line.c_str());
+        }
+        std::fflush(stdout);
+        return Flow::next;
+    }
+    // Switch proposal policy only between complete batches. The model,
+    // experts, KV and drafter rings stay in place. Not enabled by the HTTP server.
+    if (line.rfind("BPROPOSE ", 0) == 0) {
+        const char* enabled = std::getenv("BASALT_DS41_POLICY_TEST");
+        if (!enabled || enabled[0] != '1' || enabled[1] || batch_on() || asleep || bs.empty() ||
+            !slot_session(0).split_pipeline_capable() || slot_session(0).max_window() <= 1 ||
+            (line != "BPROPOSE auto" && line != "BPROPOSE off" && line != "BPROPOSE on")) {
+            std::printf("ERR BPROPOSE unavailable\n");
+        } else {
+            proposal_mode = line == "BPROPOSE off" ? ProposalMode::target_only :
+                            line == "BPROPOSE on" ? ProposalMode::drafted : ProposalMode::automatic;
+            std::printf("%s\n", line.c_str());
+        }
+        std::fflush(stdout);
         return Flow::next;
     }
     if (line == "CACHE CLEAR") {   // between requests and windows: nothing in flight holds a parked conversation
