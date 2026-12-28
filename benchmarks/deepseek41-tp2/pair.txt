@@ -1,0 +1,181 @@
+CHECK layer 0 shared 0 rows 1 prompt 0 graph 0 pass 0 rel 1.1702637e-07 max 7.1525574e-07
+CHECK layer 0 shared 0 rows 1 prompt 0 graph 1 pass 1 rel 1.1899399e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 1 prompt 0 graph 1 pass 2 rel 1.1935349e-07 max 7.1525574e-07
+CHECK layer 0 shared 1 rows 1 prompt 0 graph 0 pass 0 rel 1.0876549e-07 max 5.364418e-07
+CHECK layer 0 shared 1 rows 1 prompt 0 graph 1 pass 1 rel 1.0969624e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 1 prompt 0 graph 1 pass 2 rel 1.0783432e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 3 prompt 0 graph 0 pass 0 rel 1.1696623e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 3 prompt 0 graph 1 pass 1 rel 1.1942983e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 3 prompt 0 graph 1 pass 2 rel 1.2061413e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 3 prompt 0 graph 0 pass 0 rel 1.0743882e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 3 prompt 0 graph 1 pass 1 rel 1.0618036e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 3 prompt 0 graph 1 pass 2 rel 1.0841268e-07 max 1.9073486e-06
+CHECK layer 0 shared 0 rows 8 prompt 0 graph 0 pass 0 rel 1.1872744e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 8 prompt 0 graph 1 pass 1 rel 1.1928659e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 8 prompt 0 graph 1 pass 2 rel 1.188724e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 8 prompt 0 graph 0 pass 0 rel 1.0665618e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 8 prompt 0 graph 1 pass 1 rel 1.0659769e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 8 prompt 0 graph 1 pass 2 rel 1.0694342e-07 max 1.9073486e-06
+CHECK layer 0 shared 0 rows 17 prompt 0 graph 0 pass 0 rel 1.1946669e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 17 prompt 0 graph 1 pass 1 rel 1.1968314e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 17 prompt 0 graph 1 pass 2 rel 1.1974077e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 17 prompt 0 graph 0 pass 0 rel 1.0683791e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 17 prompt 0 graph 1 pass 1 rel 1.0913726e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 17 prompt 0 graph 1 pass 2 rel 1.0823942e-07 max 1.9073486e-06
+CHECK layer 0 shared 0 rows 32 prompt 0 graph 0 pass 0 rel 1.1916665e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 32 prompt 0 graph 1 pass 1 rel 1.1942881e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 32 prompt 0 graph 1 pass 2 rel 1.1918826e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 32 prompt 0 graph 0 pass 0 rel 1.0809645e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 32 prompt 0 graph 1 pass 1 rel 1.0832891e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 32 prompt 0 graph 1 pass 2 rel 1.0783295e-07 max 1.9073486e-06
+CHECK layer 0 shared 0 rows 64 prompt 0 graph 0 pass 0 rel 1.1947347e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 64 prompt 0 graph 1 pass 1 rel 1.1917495e-07 max 9.5367432e-07
+CHECK layer 0 shared 0 rows 64 prompt 0 graph 1 pass 2 rel 1.196502e-07 max 9.5367432e-07
+CHECK layer 0 shared 1 rows 64 prompt 0 graph 0 pass 0 rel 1.0757232e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 64 prompt 0 graph 1 pass 1 rel 1.077679e-07 max 3.8146973e-06
+CHECK layer 0 shared 1 rows 64 prompt 0 graph 1 pass 2 rel 1.0753789e-07 max 1.9073486e-06
+CHECK layer 0 shared 0 rows 73 prompt 1 graph 0 pass 0 rel 1.869306e-07 max 1.9073486e-06
+CHECK layer 0 shared 0 rows 73 prompt 1 graph 0 pass 1 rel 1.8661937e-07 max 1.9520521e-06
+CHECK layer 0 shared 0 rows 73 prompt 1 graph 0 pass 2 rel 1.8653964e-07 max 1.9073486e-06
+CHECK layer 0 shared 1 rows 73 prompt 1 graph 0 pass 0 rel 1.9251926e-07 max 2.8610229e-06
+ROUND changed 0 of 168192 worst 9.9202107e-05
+SHARED gate 1.2513569e-07 up 1.257839e-07 down 1.0316559e-07
+CHECK layer 0 shared 1 rows 73 prompt 1 graph 0 pass 1 rel 8.7986345e-05 max 0.002623558
+ROUND changed 2 of 168192 worst 0.99999627
+SHARED gate 1.2570608e-07 up 1.2564667e-07 down 1.0293426e-07
+CHECK layer 0 shared 1 rows 73 prompt 1 graph 0 pass 2 rel 1.9751386e-07 max 3.8146973e-06
+ROUND changed 0 of 168192 worst 0.0001409245
+SHARED gate 1.2568765e-07 up 1.2571429e-07 down 1.0315632e-07
+CHECK layer 0 shared 0 rows 1024 prompt 1 graph 0 pass 0 rel 2.7447022e-07 max 5.2452087e-06
+CHECK layer 0 shared 0 rows 1024 prompt 1 graph 0 pass 1 rel 2.7461806e-07 max 5.7220459e-06
+CHECK layer 0 shared 0 rows 1024 prompt 1 graph 0 pass 2 rel 2.745228e-07 max 5.7220459e-06
+CHECK layer 0 shared 1 rows 1024 prompt 1 graph 0 pass 0 rel 4.3163921e-05 max 0.0035581589
+ROUND changed 10 of 2359296 worst 1
+SHARED gate 2.0185061e-07 up 2.0192305e-07 down 1.4042686e-07
+CHECK layer 0 shared 1 rows 1024 prompt 1 graph 0 pass 1 rel 5.4141822e-05 max 0.0065546036
+ROUND changed 12 of 2359296 worst 1.0000079
+SHARED gate 2.0190895e-07 up 2.0207218e-07 down 1.3999846e-07
+CHECK layer 0 shared 1 rows 1024 prompt 1 graph 0 pass 2 rel 6.4791347e-05 max 0.0054550469
+ROUND changed 10 of 2359296 worst 1
+SHARED gate 2.0170725e-07 up 2.0203443e-07 down 1.4054697e-07
+CHECK layer 19 shared 0 rows 1 prompt 0 graph 0 pass 0 rel 1.2205376e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 1 prompt 0 graph 1 pass 1 rel 1.1983381e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 1 prompt 0 graph 1 pass 2 rel 1.2040752e-07 max 9.5367432e-07
+CHECK layer 19 shared 1 rows 1 prompt 0 graph 0 pass 0 rel 1.0089811e-07 max 4.7683716e-07
+CHECK layer 19 shared 1 rows 1 prompt 0 graph 1 pass 1 rel 1.0938821e-07 max 2.3841858e-07
+CHECK layer 19 shared 1 rows 1 prompt 0 graph 1 pass 2 rel 1.0898912e-07 max 2.3841858e-07
+CHECK layer 19 shared 0 rows 3 prompt 0 graph 0 pass 0 rel 1.1836131e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 3 prompt 0 graph 1 pass 1 rel 1.1797707e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 3 prompt 0 graph 1 pass 2 rel 1.2000275e-07 max 9.5367432e-07
+CHECK layer 19 shared 1 rows 3 prompt 0 graph 0 pass 0 rel 1.0702749e-07 max 4.7683716e-07
+CHECK layer 19 shared 1 rows 3 prompt 0 graph 1 pass 1 rel 1.0633521e-07 max 3.5762787e-07
+CHECK layer 19 shared 1 rows 3 prompt 0 graph 1 pass 2 rel 1.0322797e-07 max 4.7683716e-07
+CHECK layer 19 shared 0 rows 8 prompt 0 graph 0 pass 0 rel 1.1923295e-07 max 1.1920929e-06
+CHECK layer 19 shared 0 rows 8 prompt 0 graph 1 pass 1 rel 1.19516e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 8 prompt 0 graph 1 pass 2 rel 1.1914438e-07 max 9.5367432e-07
+CHECK layer 19 shared 1 rows 8 prompt 0 graph 0 pass 0 rel 1.0712015e-07 max 5.364418e-07
+CHECK layer 19 shared 1 rows 8 prompt 0 graph 1 pass 1 rel 1.0635888e-07 max 4.7683716e-07
+CHECK layer 19 shared 1 rows 8 prompt 0 graph 1 pass 2 rel 1.0461675e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 17 prompt 0 graph 0 pass 0 rel 1.194766e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 17 prompt 0 graph 1 pass 1 rel 1.1885026e-07 max 9.5367432e-07
+CHECK layer 19 shared 0 rows 17 prompt 0 graph 1 pass 2 rel 1.1933996e-07 max 9.5367432e-07
+CHECK layer 19 shared 1 rows 17 prompt 0 graph 0 pass 0 rel 1.0551646e-07 max 7.1525574e-07
+CHECK layer 19 shared 1 rows 17 prompt 0 graph 1 pass 1 rel 1.046831e-07 max 5.9604645e-07
+CHECK layer 19 shared 1 rows 17 prompt 0 graph 1 pass 2 rel 1.0295159e-07 max 4.7683716e-07
+CHECK layer 19 shared 0 rows 32 prompt 0 graph 0 pass 0 rel 1.1857055e-07 max 1.1920929e-06
+CHECK layer 19 shared 0 rows 32 prompt 0 graph 1 pass 1 rel 1.1874432e-07 max 1.1920929e-06
+CHECK layer 19 shared 0 rows 32 prompt 0 graph 1 pass 2 rel 1.1931299e-07 max 1.1920929e-06
+CHECK layer 19 shared 1 rows 32 prompt 0 graph 0 pass 0 rel 1.0504968e-07 max 4.7683716e-07
+CHECK layer 19 shared 1 rows 32 prompt 0 graph 1 pass 1 rel 1.0458553e-07 max 4.7683716e-07
+CHECK layer 19 shared 1 rows 32 prompt 0 graph 1 pass 2 rel 1.0518305e-07 max 4.7683716e-07
+CHECK layer 19 shared 0 rows 64 prompt 0 graph 0 pass 0 rel 1.1891386e-07 max 1.013279e-06
+CHECK layer 19 shared 0 rows 64 prompt 0 graph 1 pass 1 rel 1.190333e-07 max 1.1920929e-06
+CHECK layer 19 shared 0 rows 64 prompt 0 graph 1 pass 2 rel 1.1885103e-07 max 9.5367432e-07
+CHECK layer 19 shared 1 rows 64 prompt 0 graph 0 pass 0 rel 1.0596041e-07 max 4.7683716e-07
+CHECK layer 19 shared 1 rows 64 prompt 0 graph 1 pass 1 rel 1.0490515e-07 max 7.1525574e-07
+CHECK layer 19 shared 1 rows 64 prompt 0 graph 1 pass 2 rel 1.045385e-07 max 5.9604645e-07
+CHECK layer 19 shared 0 rows 73 prompt 1 graph 0 pass 0 rel 1.8600349e-07 max 2.6226044e-06
+CHECK layer 19 shared 0 rows 73 prompt 1 graph 0 pass 1 rel 1.8618259e-07 max 2.6226044e-06
+CHECK layer 19 shared 0 rows 73 prompt 1 graph 0 pass 2 rel 1.8546244e-07 max 2.8610229e-06
+CHECK layer 19 shared 1 rows 73 prompt 1 graph 0 pass 0 rel 1.9478152e-07 max 1.1920929e-06
+ROUND changed 0 of 168192 worst 0.00014665974
+SHARED gate 1.2535694e-07 up 1.2602291e-07 down 1.0075398e-07
+CHECK layer 19 shared 1 rows 73 prompt 1 graph 0 pass 1 rel 1.9632938e-07 max 9.5367432e-07
+ROUND changed 0 of 168192 worst 0.0001403049
+SHARED gate 1.2511236e-07 up 1.253948e-07 down 1.008601e-07
+CHECK layer 19 shared 1 rows 73 prompt 1 graph 0 pass 2 rel 1.936745e-07 max 1.4305115e-06
+ROUND changed 0 of 168192 worst 0.00012161603
+SHARED gate 1.2577733e-07 up 1.2511096e-07 down 1.0011861e-07
+CHECK layer 19 shared 0 rows 1024 prompt 1 graph 0 pass 0 rel 2.7157479e-07 max 6.6757202e-06
+CHECK layer 19 shared 0 rows 1024 prompt 1 graph 0 pass 1 rel 2.7138732e-07 max 6.6757202e-06
+CHECK layer 19 shared 0 rows 1024 prompt 1 graph 0 pass 2 rel 2.7110499e-07 max 7.1525574e-06
+CHECK layer 19 shared 1 rows 1024 prompt 1 graph 0 pass 0 rel 5.8349473e-05 max 0.0029600263
+ROUND changed 16 of 2359296 worst 1.0000077
+SHARED gate 2.0205616e-07 up 2.0191945e-07 down 1.3870817e-07
+CHECK layer 19 shared 1 rows 1024 prompt 1 graph 0 pass 1 rel 2.9113929e-05 max 0.001465559
+ROUND changed 9 of 2359296 worst 1.0000029
+SHARED gate 2.0142258e-07 up 2.0205141e-07 down 1.3837191e-07
+CHECK layer 19 shared 1 rows 1024 prompt 1 graph 0 pass 2 rel 5.1543758e-05 max 0.0047764778
+ROUND changed 17 of 2359296 worst 1.0000063
+SHARED gate 2.0200804e-07 up 2.0182992e-07 down 1.3838999e-07
+CHECK layer 39 shared 0 rows 1 prompt 0 graph 0 pass 0 rel 1.1971254e-07 max 9.5367432e-07
+CHECK layer 39 shared 0 rows 1 prompt 0 graph 1 pass 1 rel 1.1870174e-07 max 1.1920929e-06
+CHECK layer 39 shared 0 rows 1 prompt 0 graph 1 pass 2 rel 1.1840202e-07 max 9.5367432e-07
+CHECK layer 39 shared 1 rows 1 prompt 0 graph 0 pass 0 rel 1.1068049e-07 max 4.7683716e-07
+CHECK layer 39 shared 1 rows 1 prompt 0 graph 1 pass 1 rel 1.1178145e-07 max 9.5367432e-07
+CHECK layer 39 shared 1 rows 1 prompt 0 graph 1 pass 2 rel 1.0794758e-07 max 9.5367432e-07
+CHECK layer 39 shared 0 rows 3 prompt 0 graph 0 pass 0 rel 1.1840335e-07 max 9.5367432e-07
+CHECK layer 39 shared 0 rows 3 prompt 0 graph 1 pass 1 rel 1.1859065e-07 max 1.1920929e-06
+CHECK layer 39 shared 0 rows 3 prompt 0 graph 1 pass 2 rel 1.1912507e-07 max 1.013279e-06
+CHECK layer 39 shared 1 rows 3 prompt 0 graph 0 pass 0 rel 1.0954092e-07 max 9.5367432e-07
+CHECK layer 39 shared 1 rows 3 prompt 0 graph 1 pass 1 rel 1.0930347e-07 max 9.5367432e-07
+CHECK layer 39 shared 1 rows 3 prompt 0 graph 1 pass 2 rel 1.1181087e-07 max 4.7683716e-07
+CHECK layer 39 shared 0 rows 8 prompt 0 graph 0 pass 0 rel 1.1900142e-07 max 1.9073486e-06
+CHECK layer 39 shared 0 rows 8 prompt 0 graph 1 pass 1 rel 1.1913215e-07 max 1.4305115e-06
+CHECK layer 39 shared 0 rows 8 prompt 0 graph 1 pass 2 rel 1.192287e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 8 prompt 0 graph 0 pass 0 rel 1.0764741e-07 max 1.6689301e-06
+CHECK layer 39 shared 1 rows 8 prompt 0 graph 1 pass 1 rel 1.0945768e-07 max 9.5367432e-07
+CHECK layer 39 shared 1 rows 8 prompt 0 graph 1 pass 2 rel 1.0817923e-07 max 1.9073486e-06
+CHECK layer 39 shared 0 rows 17 prompt 0 graph 0 pass 0 rel 1.1870445e-07 max 1.4305115e-06
+CHECK layer 39 shared 0 rows 17 prompt 0 graph 1 pass 1 rel 1.1972691e-07 max 1.4305115e-06
+CHECK layer 39 shared 0 rows 17 prompt 0 graph 1 pass 2 rel 1.1927582e-07 max 1.4305115e-06
+CHECK layer 39 shared 1 rows 17 prompt 0 graph 0 pass 0 rel 1.0938465e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 17 prompt 0 graph 1 pass 1 rel 1.0972062e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 17 prompt 0 graph 1 pass 2 rel 1.1131982e-07 max 1.9073486e-06
+CHECK layer 39 shared 0 rows 32 prompt 0 graph 0 pass 0 rel 1.1961633e-07 max 1.4305115e-06
+CHECK layer 39 shared 0 rows 32 prompt 0 graph 1 pass 1 rel 1.1965988e-07 max 1.9073486e-06
+CHECK layer 39 shared 0 rows 32 prompt 0 graph 1 pass 2 rel 1.1858682e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 32 prompt 0 graph 0 pass 0 rel 1.0843012e-07 max 7.6293945e-06
+CHECK layer 39 shared 1 rows 32 prompt 0 graph 1 pass 1 rel 1.1011419e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 32 prompt 0 graph 1 pass 2 rel 1.0895048e-07 max 2.8610229e-06
+CHECK layer 39 shared 0 rows 64 prompt 0 graph 0 pass 0 rel 1.1923608e-07 max 2.3841858e-06
+CHECK layer 39 shared 0 rows 64 prompt 0 graph 1 pass 1 rel 1.19586e-07 max 1.9073486e-06
+CHECK layer 39 shared 0 rows 64 prompt 0 graph 1 pass 2 rel 1.1984349e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 64 prompt 0 graph 0 pass 0 rel 1.0874704e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 64 prompt 0 graph 1 pass 1 rel 1.092535e-07 max 1.9073486e-06
+CHECK layer 39 shared 1 rows 64 prompt 0 graph 1 pass 2 rel 1.0833042e-07 max 3.8146973e-06
+CHECK layer 39 shared 0 rows 73 prompt 1 graph 0 pass 0 rel 1.8667218e-07 max 3.3378601e-06
+CHECK layer 39 shared 0 rows 73 prompt 1 graph 0 pass 1 rel 1.8678009e-07 max 3.8146973e-06
+CHECK layer 39 shared 0 rows 73 prompt 1 graph 0 pass 2 rel 1.8687441e-07 max 3.0994415e-06
+CHECK layer 39 shared 1 rows 73 prompt 1 graph 0 pass 0 rel 1.905531e-07 max 7.6293945e-06
+ROUND changed 0 of 168192 worst 0.0001151601
+SHARED gate 1.258615e-07 up 1.2478155e-07 down 1.0430572e-07
+CHECK layer 39 shared 1 rows 73 prompt 1 graph 0 pass 1 rel 0.00013657339 max 0.004357338
+ROUND changed 2 of 168192 worst 1.0000074
+SHARED gate 1.2530415e-07 up 1.2604303e-07 down 1.046715e-07
+CHECK layer 39 shared 1 rows 73 prompt 1 graph 0 pass 2 rel 1.9686901e-07 max 5.7220459e-06
+ROUND changed 0 of 168192 worst 0.00014338438
+SHARED gate 1.2636598e-07 up 1.2585925e-07 down 1.0502466e-07
+CHECK layer 39 shared 0 rows 1024 prompt 1 graph 0 pass 0 rel 2.7789868e-07 max 1.0490417e-05
+CHECK layer 39 shared 0 rows 1024 prompt 1 graph 0 pass 1 rel 2.7790127e-07 max 8.5830688e-06
+CHECK layer 39 shared 0 rows 1024 prompt 1 graph 0 pass 2 rel 2.7760811e-07 max 9.5367432e-06
+CHECK layer 39 shared 1 rows 1024 prompt 1 graph 0 pass 0 rel 5.9477339e-05 max 0.051756382
+ROUND changed 11 of 2359296 worst 1.0000168
+SHARED gate 2.0208414e-07 up 2.019031e-07 down 1.4026822e-07
+CHECK layer 39 shared 1 rows 1024 prompt 1 graph 0 pass 1 rel 6.4711999e-05 max 0.0054327548
+ROUND changed 7 of 2359296 worst 1.0000003
+SHARED gate 2.0213515e-07 up 2.0202679e-07 down 1.4006231e-07
+CHECK layer 39 shared 1 rows 1024 prompt 1 graph 0 pass 2 rel 5.8701775e-05 max 0.0056685805
+ROUND changed 10 of 2359296 worst 1
+SHARED gate 2.0193131e-07 up 2.0185207e-07 down 1.4041124e-07
+PASS 144

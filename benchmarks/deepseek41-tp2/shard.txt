@@ -1,0 +1,280 @@
+SINGLE layer 0 rows 1 pass 0 exact
+HEAD layer 0 rows 1 prompt 0 pass 0 rel 8.27577189e-08 max 2.98023224e-08
+SINGLE layer 0 rows 1 pass 1 exact
+HEAD layer 0 rows 1 prompt 0 pass 1 rel 8.5021389e-08 max 5.96046448e-08
+SINGLE layer 0 rows 1 pass 2 exact
+HEAD layer 0 rows 1 prompt 0 pass 2 rel 8.21364817e-08 max 2.98023224e-08
+SINGLE layer 0 rows 3 pass 0 exact
+HEAD layer 0 rows 3 prompt 0 pass 0 rel 8.16197907e-08 max 2.98023224e-08
+SINGLE layer 0 rows 3 pass 1 exact
+HEAD layer 0 rows 3 prompt 0 pass 1 rel 8.39927534e-08 max 5.96046448e-08
+SINGLE layer 0 rows 3 pass 2 exact
+HEAD layer 0 rows 3 prompt 0 pass 2 rel 8.311017e-08 max 5.96046448e-08
+SINGLE layer 0 rows 8 pass 0 exact
+HEAD layer 0 rows 8 prompt 0 pass 0 rel 8.20040619e-08 max 5.96046448e-08
+SINGLE layer 0 rows 8 pass 1 exact
+HEAD layer 0 rows 8 prompt 0 pass 1 rel 8.16017547e-08 max 4.47034836e-08
+SINGLE layer 0 rows 8 pass 2 exact
+HEAD layer 0 rows 8 prompt 0 pass 2 rel 8.17998594e-08 max 5.96046448e-08
+HEAD layer 0 rows 17 prompt 0 pass 0 rel 8.1954074e-08 max 5.96046448e-08
+HEAD layer 0 rows 17 prompt 0 pass 1 rel 8.22219164e-08 max 5.96046448e-08
+HEAD layer 0 rows 17 prompt 0 pass 2 rel 8.2445567e-08 max 5.96046448e-08
+HEAD layer 0 rows 64 prompt 0 pass 0 rel 8.21794878e-08 max 5.96046448e-08
+HEAD layer 0 rows 64 prompt 0 pass 1 rel 8.25836373e-08 max 5.96046448e-08
+HEAD layer 0 rows 64 prompt 0 pass 2 rel 8.20701613e-08 max 5.96046448e-08
+ROUND layer 0 rows 73 q 0 oa 1.80022534e-07 stock 3.55644302e-05 after_q 3.55644302e-05
+HEAD layer 0 rows 73 prompt 1 pass 0 rel 1.47974937e-07 max 1.49011612e-07
+ROUND layer 0 rows 1024 q 0 oa 1.40845603e-07 stock 2.36328617e-05 after_q 2.36328617e-05
+HEAD layer 0 rows 1024 prompt 1 pass 0 rel 2.50662329e-07 max 3.87430191e-07
+SINGLE layer 2 rows 1 pass 0 exact
+HEAD layer 2 rows 1 prompt 0 pass 0 rel 8.70999795e-08 max 2.98023224e-08
+SINGLE layer 2 rows 1 pass 1 exact
+HEAD layer 2 rows 1 prompt 0 pass 1 rel 8.8613989e-08 max 2.98023224e-08
+SINGLE layer 2 rows 1 pass 2 exact
+HEAD layer 2 rows 1 prompt 0 pass 2 rel 8.61872058e-08 max 2.98023224e-08
+SINGLE layer 2 rows 3 pass 0 exact
+HEAD layer 2 rows 3 prompt 0 pass 0 rel 8.81671976e-08 max 2.98023224e-08
+SINGLE layer 2 rows 3 pass 1 exact
+HEAD layer 2 rows 3 prompt 0 pass 1 rel 8.722426e-08 max 2.98023224e-08
+SINGLE layer 2 rows 3 pass 2 exact
+HEAD layer 2 rows 3 prompt 0 pass 2 rel 8.68485436e-08 max 2.98023224e-08
+SINGLE layer 2 rows 8 pass 0 exact
+HEAD layer 2 rows 8 prompt 0 pass 0 rel 8.63087703e-08 max 2.98023224e-08
+SINGLE layer 2 rows 8 pass 1 exact
+HEAD layer 2 rows 8 prompt 0 pass 1 rel 8.68879142e-08 max 2.98023224e-08
+SINGLE layer 2 rows 8 pass 2 exact
+HEAD layer 2 rows 8 prompt 0 pass 2 rel 8.73583292e-08 max 2.98023224e-08
+HEAD layer 2 rows 17 prompt 0 pass 0 rel 8.738041e-08 max 2.98023224e-08
+HEAD layer 2 rows 17 prompt 0 pass 1 rel 8.7503001e-08 max 2.98023224e-08
+HEAD layer 2 rows 17 prompt 0 pass 2 rel 8.77175026e-08 max 2.98023224e-08
+HEAD layer 2 rows 64 prompt 0 pass 0 rel 8.7009836e-08 max 4.47034836e-08
+HEAD layer 2 rows 64 prompt 0 pass 1 rel 8.74516686e-08 max 2.98023224e-08
+HEAD layer 2 rows 64 prompt 0 pass 2 rel 8.73584811e-08 max 4.47034836e-08
+ROUND layer 2 rows 73 q 0 oa 1.97173173e-07 stock 2.22879652e-05 after_q 2.22879652e-05
+HEAD layer 2 rows 73 prompt 1 pass 0 rel 1.59827972e-07 max 1.04308128e-07
+ROUND layer 2 rows 1024 q 0 oa 1.51827532e-07 stock 2.48590532e-05 after_q 2.48590532e-05
+HEAD layer 2 rows 1024 prompt 1 pass 0 rel 2.68990198e-07 max 2.38418579e-07
+SINGLE layer 39 rows 1 pass 0 exact
+HEAD layer 39 rows 1 prompt 0 pass 0 rel 9.7742243e-08 max 2.98023224e-08
+SINGLE layer 39 rows 1 pass 1 exact
+HEAD layer 39 rows 1 prompt 0 pass 1 rel 9.57835269e-08 max 2.98023224e-08
+SINGLE layer 39 rows 1 pass 2 exact
+HEAD layer 39 rows 1 prompt 0 pass 2 rel 9.97645128e-08 max 2.98023224e-08
+SINGLE layer 39 rows 3 pass 0 exact
+HEAD layer 39 rows 3 prompt 0 pass 0 rel 9.9254226e-08 max 2.98023224e-08
+SINGLE layer 39 rows 3 pass 1 exact
+HEAD layer 39 rows 3 prompt 0 pass 1 rel 1.01123694e-07 max 1.1920929e-07
+SINGLE layer 39 rows 3 pass 2 exact
+HEAD layer 39 rows 3 prompt 0 pass 2 rel 1.01207065e-07 max 2.98023224e-08
+SINGLE layer 39 rows 8 pass 0 exact
+HEAD layer 39 rows 8 prompt 0 pass 0 rel 9.84100527e-08 max 5.96046448e-08
+SINGLE layer 39 rows 8 pass 1 exact
+HEAD layer 39 rows 8 prompt 0 pass 1 rel 9.87791135e-08 max 5.96046448e-08
+SINGLE layer 39 rows 8 pass 2 exact
+HEAD layer 39 rows 8 prompt 0 pass 2 rel 9.87904597e-08 max 1.1920929e-07
+HEAD layer 39 rows 17 prompt 0 pass 0 rel 9.81259459e-08 max 5.96046448e-08
+HEAD layer 39 rows 17 prompt 0 pass 1 rel 9.83743568e-08 max 5.96046448e-08
+HEAD layer 39 rows 17 prompt 0 pass 2 rel 9.896329e-08 max 1.1920929e-07
+HEAD layer 39 rows 64 prompt 0 pass 0 rel 9.89782685e-08 max 1.1920929e-07
+HEAD layer 39 rows 64 prompt 0 pass 1 rel 9.9269503e-08 max 5.96046448e-08
+HEAD layer 39 rows 64 prompt 0 pass 2 rel 9.86264908e-08 max 5.96046448e-08
+ROUND layer 39 rows 73 q 0 oa 2.08412551e-07 stock 3.47506059e-05 after_q 3.47506059e-05
+HEAD layer 39 rows 73 prompt 1 pass 0 rel 1.73081757e-07 max 1.78813934e-07
+ROUND layer 39 rows 1024 q 0 oa 1.5770841e-07 stock 3.36720995e-05 after_q 3.36720995e-05
+HEAD layer 39 rows 1024 prompt 1 pass 0 rel 2.77788973e-07 max 7.15255737e-07
+VMM rank 0 page 1100257280 stride 1101004800 granularity 2097152 remap ok
+VMM rank 1 page 1222174720 stride 1222639616 granularity 2097152 remap ok
+BYTES layer 0 types 17 39 experts 6
+ROUTE layer 0 rows 6 prompt 0 pass 0 rel 6.70662585e-08 max 9.53674316e-07
+ROUTE layer 0 rows 6 prompt 0 pass 1 rel 6.92542932e-08 max 4.76837158e-07
+ROUTE layer 0 rows 6 prompt 0 pass 2 rel 7.13605934e-08 max 9.53674316e-07
+ROUTE layer 0 rows 48 prompt 0 pass 0 rel 6.95380737e-08 max 9.53674316e-07
+ROUTE layer 0 rows 48 prompt 0 pass 1 rel 6.97989861e-08 max 9.53674316e-07
+ROUTE layer 0 rows 48 prompt 0 pass 2 rel 6.93674792e-08 max 9.53674316e-07
+ROUTE layer 0 rows 384 prompt 0 pass 0 rel 6.97242857e-08 max 1.90734863e-06
+ROUTE layer 0 rows 384 prompt 0 pass 1 rel 6.94781899e-08 max 1.1920929e-06
+ROUTE layer 0 rows 384 prompt 0 pass 2 rel 7.01725921e-08 max 1.90734863e-06
+ROUTE layer 0 rows 73 prompt 1 pass 0 rel 8.43963847e-05 max 0.00216960907
+ROUTE layer 0 rows 1024 prompt 1 pass 0 rel 5.99876591e-05 max 0.00247859955
+BYTES layer 1 types 17 39 experts 6
+ROUTE layer 1 rows 6 prompt 0 pass 0 rel 7.36851547e-08 max 9.53674316e-07
+ROUTE layer 1 rows 6 prompt 0 pass 1 rel 7.02939019e-08 max 9.53674316e-07
+ROUTE layer 1 rows 6 prompt 0 pass 2 rel 7.11415621e-08 max 9.53674316e-07
+ROUTE layer 1 rows 48 prompt 0 pass 0 rel 6.88497302e-08 max 9.53674316e-07
+ROUTE layer 1 rows 48 prompt 0 pass 1 rel 6.97936778e-08 max 9.53674316e-07
+ROUTE layer 1 rows 48 prompt 0 pass 2 rel 6.99934622e-08 max 9.53674316e-07
+ROUTE layer 1 rows 384 prompt 0 pass 0 rel 6.88919013e-08 max 1.43051147e-06
+ROUTE layer 1 rows 384 prompt 0 pass 1 rel 6.93307733e-08 max 9.53674316e-07
+ROUTE layer 1 rows 384 prompt 0 pass 2 rel 6.8883952e-08 max 9.53674316e-07
+ROUTE layer 1 rows 73 prompt 1 pass 0 rel 3.73807206e-05 max 0.000558942556
+ROUTE layer 1 rows 1024 prompt 1 pass 0 rel 5.22621369e-05 max 0.00154352188
+BYTES layer 2 types 16 39 experts 6
+ROUTE layer 2 rows 6 prompt 0 pass 0 rel 6.87871074e-08 max 4.76837158e-07
+ROUTE layer 2 rows 6 prompt 0 pass 1 rel 6.84432167e-08 max 9.53674316e-07
+ROUTE layer 2 rows 6 prompt 0 pass 2 rel 6.64338951e-08 max 4.76837158e-07
+ROUTE layer 2 rows 48 prompt 0 pass 0 rel 6.94521066e-08 max 1.1920929e-06
+ROUTE layer 2 rows 48 prompt 0 pass 1 rel 6.95328434e-08 max 9.53674316e-07
+ROUTE layer 2 rows 48 prompt 0 pass 2 rel 6.95357159e-08 max 9.53674316e-07
+ROUTE layer 2 rows 384 prompt 0 pass 0 rel 6.93825692e-08 max 9.53674316e-07
+ROUTE layer 2 rows 384 prompt 0 pass 1 rel 6.92518719e-08 max 9.53674316e-07
+ROUTE layer 2 rows 384 prompt 0 pass 2 rel 6.91159252e-08 max 9.53674316e-07
+ROUTE layer 2 rows 73 prompt 1 pass 0 rel 8.29153583e-05 max 0.00145465136
+ROUTE layer 2 rows 1024 prompt 1 pass 0 rel 5.96039678e-05 max 0.00182774663
+BYTES layer 3 types 16 39 experts 6
+ROUTE layer 3 rows 6 prompt 0 pass 0 rel 6.87163405e-08 max 7.15255737e-07
+ROUTE layer 3 rows 6 prompt 0 pass 1 rel 6.91021541e-08 max 9.53674316e-07
+ROUTE layer 3 rows 6 prompt 0 pass 2 rel 6.58838504e-08 max 4.76837158e-07
+ROUTE layer 3 rows 48 prompt 0 pass 0 rel 6.92850043e-08 max 9.53674316e-07
+ROUTE layer 3 rows 48 prompt 0 pass 1 rel 6.85170639e-08 max 9.53674316e-07
+ROUTE layer 3 rows 48 prompt 0 pass 2 rel 6.95271085e-08 max 9.53674316e-07
+ROUTE layer 3 rows 384 prompt 0 pass 0 rel 6.88698462e-08 max 9.53674316e-07
+ROUTE layer 3 rows 384 prompt 0 pass 1 rel 6.89439577e-08 max 9.53674316e-07
+ROUTE layer 3 rows 384 prompt 0 pass 2 rel 6.89530943e-08 max 9.53674316e-07
+ROUTE layer 3 rows 73 prompt 1 pass 0 rel 7.58596331e-05 max 0.0013371706
+ROUTE layer 3 rows 1024 prompt 1 pass 0 rel 5.68393467e-05 max 0.00264054351
+BYTES layer 5 types 22 39 experts 6
+ROUTE layer 5 rows 6 prompt 0 pass 0 rel 6.94205877e-08 max 9.53674316e-07
+ROUTE layer 5 rows 6 prompt 0 pass 1 rel 7.07021306e-08 max 7.15255737e-07
+ROUTE layer 5 rows 6 prompt 0 pass 2 rel 6.83170284e-08 max 9.53674316e-07
+ROUTE layer 5 rows 48 prompt 0 pass 0 rel 6.82928029e-08 max 9.53674316e-07
+ROUTE layer 5 rows 48 prompt 0 pass 1 rel 6.90824124e-08 max 9.53674316e-07
+ROUTE layer 5 rows 48 prompt 0 pass 2 rel 6.80100145e-08 max 9.53674316e-07
+ROUTE layer 5 rows 384 prompt 0 pass 0 rel 6.90110781e-08 max 9.53674316e-07
+ROUTE layer 5 rows 384 prompt 0 pass 1 rel 6.87822441e-08 max 9.53674316e-07
+ROUTE layer 5 rows 384 prompt 0 pass 2 rel 6.89154162e-08 max 9.53674316e-07
+ROUTE layer 5 rows 73 prompt 1 pass 0 rel 2.91462975e-05 max 0.000588327646
+ROUTE layer 5 rows 1024 prompt 1 pass 0 rel 5.68021912e-05 max 0.00159148872
+BYTES layer 6 types 22 39 experts 6
+ROUTE layer 6 rows 6 prompt 0 pass 0 rel 7.14557297e-08 max 4.76837158e-07
+ROUTE layer 6 rows 6 prompt 0 pass 1 rel 6.85922805e-08 max 9.53674316e-07
+ROUTE layer 6 rows 6 prompt 0 pass 2 rel 6.77828403e-08 max 9.53674316e-07
+ROUTE layer 6 rows 48 prompt 0 pass 0 rel 6.79487051e-08 max 9.53674316e-07
+ROUTE layer 6 rows 48 prompt 0 pass 1 rel 6.90935478e-08 max 5.96046448e-07
+ROUTE layer 6 rows 48 prompt 0 pass 2 rel 6.89551816e-08 max 9.53674316e-07
+ROUTE layer 6 rows 384 prompt 0 pass 0 rel 6.88067812e-08 max 9.53674316e-07
+ROUTE layer 6 rows 384 prompt 0 pass 1 rel 6.86611356e-08 max 9.53674316e-07
+ROUTE layer 6 rows 384 prompt 0 pass 2 rel 6.86587737e-08 max 9.53674316e-07
+ROUTE layer 6 rows 73 prompt 1 pass 0 rel 8.9049454e-05 max 0.00115564466
+ROUTE layer 6 rows 1024 prompt 1 pass 0 rel 6.06576383e-05 max 0.00174111128
+BYTES layer 10 types 22 11 experts 6
+ROUTE layer 10 rows 6 prompt 0 pass 0 rel 9.73550544e-08 max 7.15255737e-07
+ROUTE layer 10 rows 6 prompt 0 pass 1 rel 9.57385325e-08 max 7.15255737e-07
+ROUTE layer 10 rows 6 prompt 0 pass 2 rel 9.65426424e-08 max 9.53674316e-07
+ROUTE layer 10 rows 48 prompt 0 pass 0 rel 9.70786326e-08 max 9.53674316e-07
+ROUTE layer 10 rows 48 prompt 0 pass 1 rel 9.70365541e-08 max 9.53674316e-07
+ROUTE layer 10 rows 48 prompt 0 pass 2 rel 9.7086492e-08 max 9.53674316e-07
+ROUTE layer 10 rows 384 prompt 0 pass 0 rel 9.70448114e-08 max 9.53674316e-07
+ROUTE layer 10 rows 384 prompt 0 pass 1 rel 9.70945697e-08 max 9.53674316e-07
+ROUTE layer 10 rows 384 prompt 0 pass 2 rel 9.70439572e-08 max 9.53674316e-07
+ROUTE layer 10 rows 73 prompt 1 pass 0 rel 5.79833743e-05 max 0.000644922256
+ROUTE layer 10 rows 1024 prompt 1 pass 0 rel 5.05868642e-05 max 0.00133740902
+BYTES layer 11 types 22 11 experts 6
+ROUTE layer 11 rows 6 prompt 0 pass 0 rel 9.79214286e-08 max 7.15255737e-07
+ROUTE layer 11 rows 6 prompt 0 pass 1 rel 9.93134097e-08 max 9.53674316e-07
+ROUTE layer 11 rows 6 prompt 0 pass 2 rel 9.9566741e-08 max 9.53674316e-07
+ROUTE layer 11 rows 48 prompt 0 pass 0 rel 9.84913306e-08 max 9.53674316e-07
+ROUTE layer 11 rows 48 prompt 0 pass 1 rel 9.91134956e-08 max 9.53674316e-07
+ROUTE layer 11 rows 48 prompt 0 pass 2 rel 9.86324883e-08 max 9.53674316e-07
+ROUTE layer 11 rows 384 prompt 0 pass 0 rel 9.89666564e-08 max 9.53674316e-07
+ROUTE layer 11 rows 384 prompt 0 pass 1 rel 9.88718757e-08 max 9.53674316e-07
+ROUTE layer 11 rows 384 prompt 0 pass 2 rel 9.88706307e-08 max 9.53674316e-07
+ROUTE layer 11 rows 73 prompt 1 pass 0 rel 7.12838617e-05 max 0.000941962004
+ROUTE layer 11 rows 1024 prompt 1 pass 0 rel 5.67944361e-05 max 0.00153124332
+BYTES layer 15 types 18 39 experts 6
+ROUTE layer 15 rows 6 prompt 0 pass 0 rel 6.59384988e-08 max 9.53674316e-07
+ROUTE layer 15 rows 6 prompt 0 pass 1 rel 6.92277102e-08 max 4.76837158e-07
+ROUTE layer 15 rows 6 prompt 0 pass 2 rel 6.66969328e-08 max 4.76837158e-07
+ROUTE layer 15 rows 48 prompt 0 pass 0 rel 6.709894e-08 max 9.53674316e-07
+ROUTE layer 15 rows 48 prompt 0 pass 1 rel 6.85202576e-08 max 9.53674316e-07
+ROUTE layer 15 rows 48 prompt 0 pass 2 rel 6.76736662e-08 max 9.53674316e-07
+ROUTE layer 15 rows 384 prompt 0 pass 0 rel 6.76183209e-08 max 9.53674316e-07
+ROUTE layer 15 rows 384 prompt 0 pass 1 rel 6.7701689e-08 max 9.53674316e-07
+ROUTE layer 15 rows 384 prompt 0 pass 2 rel 6.77641221e-08 max 9.53674316e-07
+ROUTE layer 15 rows 73 prompt 1 pass 0 rel 3.27025516e-05 max 0.000567853451
+ROUTE layer 15 rows 1024 prompt 1 pass 0 rel 5.14503049e-05 max 0.00132679939
+BYTES layer 16 types 18 39 experts 6
+ROUTE layer 16 rows 6 prompt 0 pass 0 rel 6.93993028e-08 max 4.76837158e-07
+ROUTE layer 16 rows 6 prompt 0 pass 1 rel 6.96316824e-08 max 9.53674316e-07
+ROUTE layer 16 rows 6 prompt 0 pass 2 rel 6.75595791e-08 max 4.76837158e-07
+ROUTE layer 16 rows 48 prompt 0 pass 0 rel 6.81547844e-08 max 9.53674316e-07
+ROUTE layer 16 rows 48 prompt 0 pass 1 rel 6.77605702e-08 max 9.53674316e-07
+ROUTE layer 16 rows 48 prompt 0 pass 2 rel 6.8825427e-08 max 9.53674316e-07
+ROUTE layer 16 rows 384 prompt 0 pass 0 rel 6.79943673e-08 max 3.81469727e-06
+ROUTE layer 16 rows 384 prompt 0 pass 1 rel 6.78699773e-08 max 1.90734863e-06
+ROUTE layer 16 rows 384 prompt 0 pass 2 rel 6.8098839e-08 max 1.90734863e-06
+ROUTE layer 16 rows 73 prompt 1 pass 0 rel 9.22317316e-06 max 0.000203728676
+ROUTE layer 16 rows 1024 prompt 1 pass 0 rel 5.24857294e-05 max 0.0013718009
+BYTES layer 25 types 11 39 experts 6
+ROUTE layer 25 rows 6 prompt 0 pass 0 rel 6.39774308e-08 max 4.76837158e-07
+ROUTE layer 25 rows 6 prompt 0 pass 1 rel 6.6187561e-08 max 4.76837158e-07
+ROUTE layer 25 rows 6 prompt 0 pass 2 rel 6.5920673e-08 max 4.76837158e-07
+ROUTE layer 25 rows 48 prompt 0 pass 0 rel 6.8459656e-08 max 9.53674316e-07
+ROUTE layer 25 rows 48 prompt 0 pass 1 rel 6.7501362e-08 max 7.15255737e-07
+ROUTE layer 25 rows 48 prompt 0 pass 2 rel 6.74862316e-08 max 4.76837158e-07
+ROUTE layer 25 rows 384 prompt 0 pass 0 rel 6.72813612e-08 max 9.53674316e-07
+ROUTE layer 25 rows 384 prompt 0 pass 1 rel 6.73589792e-08 max 9.53674316e-07
+ROUTE layer 25 rows 384 prompt 0 pass 2 rel 6.74337786e-08 max 9.53674316e-07
+ROUTE layer 25 rows 73 prompt 1 pass 0 rel 5.55370677e-05 max 0.000544548035
+ROUTE layer 25 rows 1024 prompt 1 pass 0 rel 4.70712715e-05 max 0.00137245655
+BYTES layer 26 types 11 39 experts 6
+ROUTE layer 26 rows 6 prompt 0 pass 0 rel 6.5465148e-08 max 9.53674316e-07
+ROUTE layer 26 rows 6 prompt 0 pass 1 rel 6.5783763e-08 max 4.76837158e-07
+ROUTE layer 26 rows 6 prompt 0 pass 2 rel 6.57885081e-08 max 4.76837158e-07
+ROUTE layer 26 rows 48 prompt 0 pass 0 rel 6.65039576e-08 max 9.53674316e-07
+ROUTE layer 26 rows 48 prompt 0 pass 1 rel 6.78108812e-08 max 7.15255737e-07
+ROUTE layer 26 rows 48 prompt 0 pass 2 rel 6.76588379e-08 max 9.53674316e-07
+ROUTE layer 26 rows 384 prompt 0 pass 0 rel 6.69003064e-08 max 9.53674316e-07
+ROUTE layer 26 rows 384 prompt 0 pass 1 rel 6.7037543e-08 max 9.53674316e-07
+ROUTE layer 26 rows 384 prompt 0 pass 2 rel 6.71155068e-08 max 9.53674316e-07
+ROUTE layer 26 rows 73 prompt 1 pass 0 rel 8.9462107e-05 max 0.00151389837
+ROUTE layer 26 rows 1024 prompt 1 pass 0 rel 6.23577518e-05 max 0.00190970302
+BYTES layer 35 types 18 21 experts 6
+ROUTE layer 35 rows 6 prompt 0 pass 0 rel 9.56364475e-08 max 7.15255737e-07
+ROUTE layer 35 rows 6 prompt 0 pass 1 rel 9.56320427e-08 max 9.53674316e-07
+ROUTE layer 35 rows 6 prompt 0 pass 2 rel 9.70037002e-08 max 7.15255737e-07
+ROUTE layer 35 rows 48 prompt 0 pass 0 rel 9.5614786e-08 max 9.53674316e-07
+ROUTE layer 35 rows 48 prompt 0 pass 1 rel 9.48873583e-08 max 9.53674316e-07
+ROUTE layer 35 rows 48 prompt 0 pass 2 rel 9.5267238e-08 max 9.53674316e-07
+ROUTE layer 35 rows 384 prompt 0 pass 0 rel 9.52537021e-08 max 9.53674316e-07
+ROUTE layer 35 rows 384 prompt 0 pass 1 rel 9.51112191e-08 max 9.53674316e-07
+ROUTE layer 35 rows 384 prompt 0 pass 2 rel 9.51817016e-08 max 9.53674316e-07
+ROUTE layer 35 rows 73 prompt 1 pass 0 rel 0.000125008328 max 0.002848804
+ROUTE layer 35 rows 1024 prompt 1 pass 0 rel 4.28507451e-05 max 0.00121968985
+BYTES layer 36 types 18 21 experts 6
+ROUTE layer 36 rows 6 prompt 0 pass 0 rel 9.37095897e-08 max 7.15255737e-07
+ROUTE layer 36 rows 6 prompt 0 pass 1 rel 9.37948142e-08 max 7.15255737e-07
+ROUTE layer 36 rows 6 prompt 0 pass 2 rel 9.50424919e-08 max 9.53674316e-07
+ROUTE layer 36 rows 48 prompt 0 pass 0 rel 9.42413008e-08 max 9.53674316e-07
+ROUTE layer 36 rows 48 prompt 0 pass 1 rel 9.40746584e-08 max 9.53674316e-07
+ROUTE layer 36 rows 48 prompt 0 pass 2 rel 9.4274312e-08 max 9.53674316e-07
+ROUTE layer 36 rows 384 prompt 0 pass 0 rel 9.42700188e-08 max 9.53674316e-07
+ROUTE layer 36 rows 384 prompt 0 pass 1 rel 9.44216871e-08 max 9.53674316e-07
+ROUTE layer 36 rows 384 prompt 0 pass 2 rel 9.42474345e-08 max 9.53674316e-07
+ROUTE layer 36 rows 73 prompt 1 pass 0 rel 7.97769319e-05 max 0.00141979521
+ROUTE layer 36 rows 1024 prompt 1 pass 0 rel 5.48550466e-05 max 0.00146073103
+BYTES layer 38 types 11 11 experts 6
+ROUTE layer 38 rows 6 prompt 0 pass 0 rel 7.57447597e-08 max 1.90734863e-06
+ROUTE layer 38 rows 6 prompt 0 pass 1 rel 7.54918319e-08 max 1.90734863e-06
+ROUTE layer 38 rows 6 prompt 0 pass 2 rel 7.70271647e-08 max 1.90734863e-06
+ROUTE layer 38 rows 48 prompt 0 pass 0 rel 7.39823873e-08 max 1.90734863e-06
+ROUTE layer 38 rows 48 prompt 0 pass 1 rel 7.22641072e-08 max 3.81469727e-06
+ROUTE layer 38 rows 48 prompt 0 pass 2 rel 7.59214942e-08 max 3.81469727e-06
+ROUTE layer 38 rows 384 prompt 0 pass 0 rel 7.46273405e-08 max 3.81469727e-06
+ROUTE layer 38 rows 384 prompt 0 pass 1 rel 7.46169907e-08 max 3.81469727e-06
+ROUTE layer 38 rows 384 prompt 0 pass 2 rel 7.55714987e-08 max 3.81469727e-06
+ROUTE layer 38 rows 73 prompt 1 pass 0 rel 4.12097734e-05 max 0.000920295715
+ROUTE layer 38 rows 1024 prompt 1 pass 0 rel 3.32403109e-05 max 0.00201100111
+BYTES layer 39 types 18 21 experts 6
+ROUTE layer 39 rows 6 prompt 0 pass 0 rel 9.58883382e-08 max 9.53674316e-07
+ROUTE layer 39 rows 6 prompt 0 pass 1 rel 9.67606403e-08 max 9.53674316e-07
+ROUTE layer 39 rows 6 prompt 0 pass 2 rel 9.66096667e-08 max 9.53674316e-07
+ROUTE layer 39 rows 48 prompt 0 pass 0 rel 9.60552714e-08 max 9.53674316e-07
+ROUTE layer 39 rows 48 prompt 0 pass 1 rel 9.64217507e-08 max 1.43051147e-06
+ROUTE layer 39 rows 48 prompt 0 pass 2 rel 9.63325933e-08 max 9.53674316e-07
+ROUTE layer 39 rows 384 prompt 0 pass 0 rel 9.63720354e-08 max 1.90734863e-06
+ROUTE layer 39 rows 384 prompt 0 pass 1 rel 9.66394951e-08 max 1.90734863e-06
+ROUTE layer 39 rows 384 prompt 0 pass 2 rel 9.63381441e-08 max 1.90734863e-06
+ROUTE layer 39 rows 73 prompt 1 pass 0 rel 5.46990733e-05 max 0.00131177902
+ROUTE layer 39 rows 1024 prompt 1 pass 0 rel 5.37486419e-05 max 0.00360965729
+COVER layers 16 formats-with-parity 15
+PASS shards
