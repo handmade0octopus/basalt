@@ -1,0 +1,177 @@
+{
+  "prime": "For telemetry bench 10, design and implement a C++17 bounded queue with a single producer and a single consumer for telemetry. Give a complete, well explained implementation, examples, a detailed test suite and an explanation of complexity and corner cases. Write at least 1200 words.",
+  "codes": [
+    "Record 1. Its check number is 613057. Repeat just the check number, in digits.",
+    "Record 2. Its check number is 613350. Repeat just the check number, in digits.",
+    "Record 3. Its check number is 613643. Repeat just the check number, in digits.",
+    "Record 4. Its check number is 613936. Repeat just the check number, in digits.",
+    "Record 5. Its check number is 614229. Repeat just the check number, in digits.",
+    "Record 6. Its check number is 614522. Repeat just the check number, in digits.",
+    "Record 7. Its check number is 614815. Repeat just the check number, in digits.",
+    "Record 8. Its check number is 615108. Repeat just the check number, in digits.",
+    "Record 9. Its check number is 615401. Repeat just the check number, in digits.",
+    "Record 10. Its check number is 615694. Repeat just the check number, in digits.",
+    "Record 11. Its check number is 615987. Repeat just the check number, in digits.",
+    "Record 12. Its check number is 616280. Repeat just the check number, in digits.",
+    "Record 13. Its check number is 616573. Repeat just the check number, in digits.",
+    "Record 14. Its check number is 616866. Repeat just the check number, in digits.",
+    "Record 15. Its check number is 617159. Repeat just the check number, in digits.",
+    "Record 16. Its check number is 617452. Repeat just the check number, in digits."
+  ],
+  "end": "\nEnd of data. Write the ALPHA and BRAVO inspection codes in that order as two six-digit numbers on the first line. Then For telemetry bench 1, design and implement a Python streaming statistics package for engine temperatures, including Welford variance. Give a complete, well explained implementation, examples, a detailed test suite and an explanation of complexity and corner cases. Write at least 1200 words.",
+  "writers": [
+    "Independent telemetry project 1, task 5. Implement a Go command line parser that merges files of time-stamped engine readings. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 2, task 5. Implement a JavaScript plot of a telemetry stream with adjustable sampling intervals. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 3, task 5. Implement a Python state machine for debouncing an intermittent coolant warning. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 4, task 5. Implement a Python streaming statistics package for engine temperatures, including Welford variance. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 5, task 5. Implement a C++17 bounded queue with a single producer and a single consumer for telemetry. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 6, task 5. Implement a Rust parser for tagged sensor readings with units, timestamps and missing values. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 7, task 5. Implement an SQL schema and indexed queries for time series and detecting sensor dropouts. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 8, task 5. Implement a C99 fixed-size moving average for a microcontroller and its overflow checks. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 9, task 5. Implement a Go command line parser that merges files of time-stamped engine readings. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 10, task 5. Implement a JavaScript plot of a telemetry stream with adjustable sampling intervals. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 11, task 5. Implement a Python state machine for debouncing an intermittent coolant warning. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 12, task 5. Implement a Python streaming statistics package for engine temperatures, including Welford variance. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 13, task 5. Implement a C++17 bounded queue with a single producer and a single consumer for telemetry. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 14, task 5. Implement a Rust parser for tagged sensor readings with units, timestamps and missing values. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 15, task 5. Implement an SQL schema and indexed queries for time series and detecting sensor dropouts. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "Independent telemetry project 16, task 5. Implement a C99 fixed-size moving average for a microcontroller and its overflow checks. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation."
+  ],
+  "mixed": "9901 Independent telemetry project 1, task 6. Implement a JavaScript plot of a telemetry stream with adjustable sampling intervals. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+  "reference": [
+    [
+      "Hello",
+      [
+        19923
+      ]
+    ],
+    [
+      "2+2=",
+      [
+        20,
+        13,
+        20,
+        31
+      ]
+    ],
+    [
+      "The capital of France is",
+      [
+        671,
+        6102,
+        294,
+        8760,
+        344
+      ]
+    ],
+    [
+      "Python:",
+      [
+        36914,
+        28
+      ]
+    ],
+    [
+      "7*8=",
+      [
+        25,
+        12,
+        26,
+        31
+      ]
+    ],
+    [
+      "2**8=",
+      [
+        20,
+        666,
+        26,
+        31
+      ]
+    ],
+    [
+      "0xff in decimal",
+      [
+        18,
+        50136,
+        295,
+        7767
+      ]
+    ],
+    [
+      "The largest planet is",
+      [
+        671,
+        9152,
+        13540,
+        344
+      ]
+    ],
+    [
+      "The capital of Poland is",
+      [
+        671,
+        6102,
+        294,
+        27048,
+        344
+      ]
+    ],
+    [
+      "你好",
+      [
+        30594
+      ]
+    ],
+    [
+      "Dzień dobry",
+      [
+        38,
+        8087,
+        9195,
+        43899,
+        744
+      ]
+    ],
+    [
+      "import numpy as",
+      [
+        1897,
+        37369,
+        412
+      ]
+    ],
+    [
+      "SELECT * FROM",
+      [
+        21039,
+        982,
+        17934
+      ]
+    ],
+    [
+      "len([])",
+      [
+        6321,
+        47545,
+        11
+      ]
+    ],
+    [
+      "P0300",
+      [
+        50,
+        20802,
+        18
+      ]
+    ],
+    [
+      "RPM means",
+      [
+        52,
+        9381,
+        3189
+      ]
+    ]
+  ]
+}
