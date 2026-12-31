@@ -1,0 +1,30 @@
+{
+  "sustained2": [
+    "520 Independent telemetry project 1, task 25. Implement a C++17 bounded queue with a single producer and a single consumer for telemetry. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "521 Independent telemetry project 2, task 25. Implement a Rust parser for tagged sensor readings with units, timestamps and missing values. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation."
+  ],
+  "sustained4": [
+    "540 Independent telemetry project 1, task 27. Implement an SQL schema and indexed queries for time series and detecting sensor dropouts. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "541 Independent telemetry project 2, task 27. Implement a C99 fixed-size moving average for a microcontroller and its overflow checks. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "542 Independent telemetry project 3, task 27. Implement a Go command line parser that merges files of time-stamped engine readings. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation.",
+    "543 Independent telemetry project 4, task 27. Implement a JavaScript plot of a telemetry stream with adjustable sampling intervals. Write a detailed tutorial with at least 5000 words. Include complete source code, worked examples, 40 individually explained tests, expected outputs, failure modes, complexity and performance. Begin with the implementation."
+  ],
+  "work": [
+    "Implement a Python generator that performs a k-way merge of sorted streams. Include tests.",
+    "Write a C++20 class for an LRU cache with a fixed capacity. Explain iterator invalidation.",
+    "Create a PostgreSQL query to get the longest streak of consecutive purchases per customer. Show sample rows.",
+    "How would you test a bicycle disc brake that squeals only when it rains? List steps and explain each one.",
+    "Zaproponuj trzydniową wycieczkę po Dolnym Śląsku z Wrocławia. Opisz trasę i czasy przejazdów.",
+    "Describe a safe rollout plan for a database schema change in a multi-region web application.",
+    "In Rust write an iterator that emits non-overlapping pairs from another iterator, with a unit test.",
+    "设计一个小型图书馆的借阅系统，介绍数据库表和归还流程。",
+    "Solve this fully: how many distinct arrangements of MISSISSIPPI have no adjacent I letters?",
+    "Explain to a high school student why sunsets are red. Include an experiment using water and milk.",
+    "Give me 50 example product names for rain jackets and a short one-line description of each.",
+    "Build a TypeScript reducer for undo and redo with a bounded history, plus usage examples.",
+    "Using a worked example, derive the variance of a sum of three correlated measurements.",
+    "Compare a heat pump with a resistance heater in a small apartment. Give numerical examples.",
+    "Implement a stable topological sort in Go and show how to handle a dependency cycle.",
+    "Write a short story about an astronomer who finds a message hidden in a library book."
+  ]
+}
