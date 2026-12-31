@@ -66,17 +66,6 @@ template<int T> inline __m128i iq(const uint8_t* p,int j,int k,float& scale) {
         return signed_bytes(a|(c<<32),b.signs[4*j+k]);
     }
 }
-inline __m128i q3(const uint8_t* p,int j,int k,float& scale) {
-    const auto& b=*(const block_q3_K*)p;
-    const int i=2*j+k/2;
-    const int s=((b.scales[i%8]>>(4*(i/8)))&15)|(((b.scales[8+i%4]>>(2*(i/4)))&3)<<4);
-    scale=scale_to_float(b.d)*(s-32);
-    const auto q=_mm_loadl_epi64((const __m128i*)(b.qs+32*(j/4)+8*k));
-    const auto h=_mm_loadl_epi64((const __m128i*)(b.hmask+8*k));
-    const auto lo=_mm_and_si128(_mm_srli_epi16(q,2*(j%4)),_mm_set1_epi8(3));
-    const auto neg=_mm_cmpeq_epi8(_mm_and_si128(h,_mm_set1_epi8(char(1<<j))),_mm_setzero_si128());
-    return _mm_sub_epi8(lo,_mm_and_si128(neg,_mm_set1_epi8(4)));
-}
 // One 16-byte load, two table lookups for a full low/high nibble row.
 template<int M>
 inline void mx(const uint8_t* p,int j,const void* const* x,int col,__m256 (&a)[M][4]) {
@@ -100,42 +89,68 @@ inline void mx(const uint8_t* p,int j,const void* const* x,int col,__m256 (&a)[M
         }
     }
 }
-// Q3_K: one byte slice supplies 32 adjacent columns. The two halves
-// share the same shift and use independent 16-column scales.
+inline unsigned q3_word(const void* p) {
+    unsigned u;
+    std::memcpy(&u,p,4);
+    return u;
+}
+
+template<int M>
+inline void q3_accumulate(__m256i bytes,__m256 s0,__m256 s1,
+                       const void* const* x,int col,__m256 (&a)[M][4]) {
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC unroll 4
+#endif
+    for (int k=0;k<4;++k) {
+        const auto h=k<2?_mm256_castsi256_si128(bytes):_mm256_extracti128_si256(bytes,1);
+        const auto q=_mm256_cvtepi8_epi32(k&1?_mm_srli_si128(h,8):h);
+        const auto w=_mm256_mul_ps(_mm256_cvtepi32_ps(q), k<2?s0:s1);
+        for (int m=0;m<M;++m) {
+            const auto* p=static_cast<const uint16_t*>(x[m])+col+8*k;
+            a[m][k]=_mm256_fmadd_ps(w,_mm256_cvtph_ps(_mm_loadu_si128((const __m128i*)p)),a[m][k]);
+        }
+    }
+}
+
+// Q3_K stores low nibbles at [0,8), then four bytes of packed high bits.
+// Reconstruct all sixteen signed scales; don't read past the end of a block.
+inline __m128i q3_scales(const uint8_t* p) {
+    const auto a=_mm_loadl_epi64((const __m128i*)p);
+    const auto b=_mm_cvtsi32_si128(q3_word(p+8));
+    const auto lo=_mm_unpacklo_epi64(a,_mm_srli_epi16(a,4));
+    const auto hi=_mm_unpacklo_epi64(
+        _mm_unpacklo_epi32(_mm_slli_epi16(b,4),_mm_slli_epi16(b,2)),
+        _mm_unpacklo_epi32(b,_mm_srli_epi16(b,2)));
+    return _mm_sub_epi8(_mm_or_si128(_mm_and_si128(lo,_mm_set1_epi8(15)),
+                                     _mm_and_si128(hi,_mm_set1_epi8(48))),_mm_set1_epi8(32));
+}
+
 template<int M>
 inline void q3_block(const uint8_t* p,const void* const* x,int col,__m256 (&a)[M][4]) {
-    const auto& b=*reinterpret_cast<const block_q3_K*>(p);
-    const auto mask=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(b.hmask));
-    const auto q0=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(b.qs));
-    const auto q1=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(b.qs+32));
-    const float base=scale_to_float(b.d);
-#if defined(__GNUC__) && !defined(__clang__)
-#pragma GCC unroll 8
-#endif
-    for (int j=0;j<8;++j) {
-        const auto lo=_mm256_and_si256(_mm256_srli_epi16(j<4?q0:q1,2*(j&3)),_mm256_set1_epi8(3));
-        const auto neg=_mm256_cmpeq_epi8(_mm256_and_si256(mask,_mm256_set1_epi8(char(1<<j))),_mm256_setzero_si256());
-        const auto q=_mm256_sub_epi8(lo,_mm256_and_si256(neg,_mm256_set1_epi8(4)));
+    const auto& b=*(const block_q3_K*)p;
+    const auto mask=_mm256_loadu_si256((const __m256i*)b.hmask);
+    const auto scales=q3_scales(b.scales);
+    const auto base=_mm256_set1_ps(scale_to_float(b.d));
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC unroll 2
 #endif
-        for (int r=0;r<2;++r) {
-            const int i=2*j+r;
-            const int s=((b.scales[i&7]>>(4*(i>>3)))&15)|(((b.scales[8+(i&3)]>>(2*(i>>2)))&3)<<4);
-            const auto scale=_mm256_set1_ps(base*float(s-32));
-            const auto half=r?_mm256_extracti128_si256(q,1):_mm256_castsi256_si128(q);
+    for (int t=0;t<2;++t) {
+        const auto q=_mm256_loadu_si256((const __m256i*)(b.qs+32*t));
+        const auto sc=_mm256_cvtepi8_epi32(t?_mm_srli_si128(scales,8):scales);
+        const auto d=_mm256_mul_ps(base,_mm256_cvtepi32_ps(sc));
+        alignas(32) float lanes[8];
+        _mm256_store_ps(lanes,d);
 #if defined(__GNUC__) && !defined(__clang__)
-#pragma GCC unroll 2
+#pragma GCC unroll 4
 #endif
-            for (int h=0;h<2;++h) {
-                const int k=2*r+h;
-                const auto code=_mm256_cvtepi8_epi32(h?_mm_srli_si128(half,8):half);
-                const auto w=_mm256_mul_ps(_mm256_cvtepi32_ps(code),scale);
-                for (int m=0;m<M;++m) {
-                    const auto* v=static_cast<const uint16_t*>(x[m])+col+j*32+8*k;
-                    a[m][k]=_mm256_fmadd_ps(w,_mm256_cvtph_ps(_mm_loadu_si128((const __m128i*)v)),a[m][k]);
-                }
-            }
+        for (int j=0;j<4;++j) {
+            const int r=4*t+j;
+            const auto lo=_mm256_and_si256(_mm256_srli_epi16(q,2*j),_mm256_set1_epi8(3));
+            const auto bit=r<2?_mm256_slli_epi16(mask,2-r):_mm256_srli_epi16(mask,r-2);
+            const auto values=_mm256_sub_epi8(lo,_mm256_andnot_si256(bit,_mm256_set1_epi8(4)));
+            const auto s0=_mm256_set1_ps(lanes[2*j]);
+            const auto s1=_mm256_set1_ps(lanes[2*j+1]);
+            q3_accumulate(values,s0,s1,x,col+32*r,a);
         }
     }
 }
@@ -148,7 +163,7 @@ inline void dot(const uint8_t* p,const void* const* x,int start,int end,float* v
     __m256 a[M][4]{};
     for (int i=start;i<end;i+=256) {
         const uint8_t* b=p+(i/256)*stride;
-        if constexpr (T==11 && M==1) {
+        if constexpr (T==11) {
             q3_block<M>(b,x,i,a);
             continue;
         }
@@ -158,15 +173,13 @@ inline void dot(const uint8_t* p,const void* const* x,int start,int end,float* v
         for (int j=0;j<8;++j) {
             if constexpr (T==39) {
                 mx<M>(b,j,x,i+j*32,a);
-            } else
+            } else if constexpr (T!=11)
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC unroll 4
 #endif
             for (int k=0;k<4;++k) {
                 float scale=d;
-                __m128i code;
-                if constexpr (T==11) code=q3(b,j,k,scale);
-                else code=iq<T>(b,j,k,scale);
+                const auto code=iq<T>(b,j,k,scale);
                 const auto weight=_mm256_mul_ps(_mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(code)),_mm256_set1_ps(scale));
                 for (int m=0;m<M;++m) {
                     const auto* h=(const uint16_t*)x[m]+i+j*32+k*8;
