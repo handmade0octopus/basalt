@@ -160,8 +160,21 @@ public:
             if (r && cudaStreamCreateWithFlags(&remote_, cudaStreamNonBlocking) != cudaSuccess)
                 return failure(err, "peer stream");
         }
-        if (!rank_[0].alloc(full_q_, kernels::native_q8_1_bytes(A, 64)) ||
-            !rank_[0].alloc(send_, prefill::mmq::q8_bytes(Cap, A/2))) return failure(err, "send buffers");
+        // This private layout is for the qualified 1214 TP-heads split only.
+        const auto* heads=std::getenv("BASALT_DS41_TP_HEADS");
+        if (!heads || std::strcmp(heads,"1") || !owner_shared || g.n_layers!=40)
+            return failure(err,"requires TP heads and shared owner");
+        constexpr size_t ob=E*bytes(A/2), qb=16384*bytes(1280), oa=4096*bytes(4096);
+        constexpr size_t attn=ob+qb+oa, shared=3*F*bytes(E);
+        static_assert(ob==22282240 && qb==ob && oa==17825792 && attn%4096==0);
+        uint8_t* bank[2]{};
+        size_t cursor=40*attn;
+        for (int r:{0,1}) {
+            core::OnDevice here(rank_[r].dev);
+            const size_t size=40*(attn+(r?0:shared));
+            if (!rank_[r].alloc(bank[r],size)) return failure(err,"TP Q8 slab");
+            basalt::log::info("basalt deepseek41","TP Q8 slab rank %d bytes %zu",r,size);
+        }
         const char* suffix[Parts] = {"attn_output_b.weight", "ffn_gate_shexp.weight", "ffn_up_shexp.weight", "ffn_down_shexp.weight"};
         for (int l = 0; l < g.n_layers; ++l) {
             for (Part j : {Output, Gate, Up, Down}) {
@@ -183,7 +196,16 @@ public:
                     const int k = j == Output ? A/2 : j == Down ? width(r) : E;
                     const int n = split_k ? E : width(r);
                     void*& w = rank_[r].layers[l].w[j];
-                    if (!rank.alloc(w, n * bytes(k))) return failure(err, "weight allocation");
+                    const size_t size=n*bytes(k);
+                    if (j==Output) {
+                        if (size!=ob) return failure(err,"output slice");
+                        w=bank[r]+l*attn;
+                    } else {
+                        if (size%4096 || cursor+size>40*(attn+shared))
+                            return failure(err,"shared slice");
+                        w=bank[0]+cursor;
+                        cursor+=size;
+                    }
                     if (!split_k) {
                         it.dev = w;
                         it.device = rank.dev;
@@ -200,6 +222,7 @@ public:
                 }
             }
         }
+        if (cursor!=40*(attn+shared)) return failure(err,"incomplete TP bank");
         return true;
     }
 
@@ -236,6 +259,7 @@ public:
 
     bool project(int il, bool shared, bool prompt, const float* x, float* out, int rows, cudaStream_t st, std::string& err) {
         namespace mmq = basalt::prefill::mmq;
+        if (!shared) return failure(err,"TP heads own output");
         if (!st || rows <= 0 || rows > (prompt ? Cap : 64) || il < 0 || il >= (int) clamp_.size())
             return failure(err, "invalid projection");
         const kernels::PdlScope no_pdl(false);
