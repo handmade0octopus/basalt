@@ -157,8 +157,10 @@ bool DsModel::load(core::LoadPlan& plan, bool ple_ram, std::string& err) {
     const int dense_file = plan.file_fd(embd_fd_);
     if (gpus_.mode == program::GpuMode::Tensor) {
         tp_ = std::make_shared<TpPair>();
-        if (!tp_->plan(pack_, gpus_, device_, dense_file, plan, err)) return false;
-        if (const char* h=std::getenv("BASALT_DS41_TP_HEADS"); h && std::atoi(h)==1) {
+        const char* h = std::getenv("BASALT_DS41_TP_HEADS");
+        const bool with_heads = h && std::atoi(h) == 1;
+        if (!tp_->plan(pack_, gpus_, device_, dense_file, plan, err, with_heads)) return false;
+        if (with_heads) {
             heads_=std::make_shared<TpHeads>(*tp_);
             if (!heads_->plan(pack_,dense_file,plan,err)) return false;
         }

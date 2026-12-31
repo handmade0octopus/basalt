@@ -187,7 +187,14 @@ public:
                     i->second.shape!=std::vector<uint64_t>{cols,2*rows})
                     return TpPair::failure(err,"head matrix shape");
                 void*& w=j?x.oa[l]:x.qb[l];
-                if (!rank.alloc(w,size)) return TpPair::failure(err,"head matrix allocation");
+                if (pair.packed_dense_) {
+                    static_assert(TpQ8Layout::qb == Q * TpPair::bytes(kAttnQRank));
+                    static_assert(TpQ8Layout::oa == O * TpPair::bytes(kAttnGroupIn));
+                    auto* ob = static_cast<uint8_t*>(rank.layers[l].w[TpPair::Output]);
+                    if (!ob || size != (j ? TpQ8Layout::oa : TpQ8Layout::qb))
+                        return TpPair::failure(err, "head slice");
+                    w = ob + TpQ8Layout::ob + (j ? TpQ8Layout::qb : 0);
+                } else if (!rank.alloc(w, size)) return TpPair::failure(err, "head matrix allocation");
                 core::LoadItem it;
                 it.file=file; it.dev=w; it.device=rank.dev; it.off=i->second.offset+r*size; it.bytes=size;
                 plan.add(it);
