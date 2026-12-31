@@ -14,6 +14,8 @@
 #include "basalt/prefill/moe_mmq.hpp"
 #include "models/deepseek41/model.hpp"
 
+#include "models/deepseek41/tp_q8_layout.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -27,6 +29,7 @@ class TpPair {
     friend class TpHeads;
     bool push_partial=false;
     bool owner_shared=false;
+    bool packed_dense_ = false;
     static constexpr int E = 5120, A = 8192, F = 2304, Cap = 1024, Type = 8; // GGML Q8_0
     enum Part { Output, Gate, Up, Down, Parts };
     static constexpr int width(int rank) { return rank ? 1024 : 1280; } // 9 complete 256-value MMQ tiles
@@ -140,7 +143,8 @@ public:
     }
     bool owns(const std::string& name) const { return names_.count(name) != 0; }
 
-    bool plan(const Pack& pack, const model::GpuCards& cards, int primary, int file, core::LoadPlan& reads, std::string& err) {
+    bool plan(const Pack& pack, const model::GpuCards& cards, int primary, int file, core::LoadPlan& reads,
+              std::string& err, bool with_heads = false) {
         const auto& g = pack.geo;
         if (cards.cards.size() != 2 || cards.cards[0].device != primary || primary == cards.cards[1].device ||
             !cards.given.empty() || g.n_layers != 40 || g.n_embd != E || g.n_ff_exp != F || g.n_shared != 1 ||
@@ -160,8 +164,22 @@ public:
             if (r && cudaStreamCreateWithFlags(&remote_, cudaStreamNonBlocking) != cudaSuccess)
                 return failure(err, "peer stream");
         }
-        if (!rank_[0].alloc(full_q_, kernels::native_q8_1_bytes(A, 64)) ||
-            !rank_[0].alloc(send_, prefill::mmq::q8_bytes(Cap, A/2))) return failure(err, "send buffers");
+        static_assert(TpQ8Layout::ob == E * bytes(A/2) && TpQ8Layout::shared == 3 * F * bytes(E));
+        TpQ8Layout layout;
+        uint8_t* bank[2]{};
+        packed_dense_ = with_heads && owner_shared;
+        if (packed_dense_) {
+            // Rank owns only the base. Every layer and head pointer is a borrowed slice.
+            for (int r : {0, 1}) {
+                core::OnDevice here(rank_[r].dev);
+                const size_t size = TpQ8Layout::capacity(r);
+                if (!rank_[r].alloc(bank[r], size)) return failure(err, "TP Q8 slab");
+                basalt::log::info("basalt deepseek41", "TP Q8 slab rank %d bytes %zu", r, size);
+            }
+        } else if (!rank_[0].alloc(full_q_, kernels::native_q8_1_bytes(A, 64)) ||
+                   !rank_[0].alloc(send_, prefill::mmq::q8_bytes(Cap, A/2))) {
+            return failure(err, "send buffers");
+        }
         const char* suffix[Parts] = {"attn_output_b.weight", "ffn_gate_shexp.weight", "ffn_up_shexp.weight", "ffn_down_shexp.weight"};
         for (int l = 0; l < g.n_layers; ++l) {
             for (Part j : {Output, Gate, Up, Down}) {
@@ -183,7 +201,17 @@ public:
                     const int k = j == Output ? A/2 : j == Down ? width(r) : E;
                     const int n = split_k ? E : width(r);
                     void*& w = rank_[r].layers[l].w[j];
-                    if (!rank.alloc(w, n * bytes(k))) return failure(err, "weight allocation");
+                    const size_t size = n * bytes(k);
+                    if (!packed_dense_) {
+                        if (!rank.alloc(w, size)) return failure(err, "weight allocation");
+                    } else if (j == Output) {
+                        if (size != TpQ8Layout::ob) return failure(err, "output slice");
+                        w = bank[r] + l * TpQ8Layout::stride;
+                    } else {
+                        size_t offset;
+                        if (!layout.append(size, offset)) return failure(err, "shared slice");
+                        w = bank[0] + offset;
+                    }
                     if (!split_k) {
                         it.dev = w;
                         it.device = rank.dev;
@@ -200,6 +228,7 @@ public:
                 }
             }
         }
+        if (packed_dense_ && layout.cursor != TpQ8Layout::capacity(0)) return failure(err, "incomplete TP bank");
         return true;
     }
 
@@ -236,6 +265,7 @@ public:
 
     bool project(int il, bool shared, bool prompt, const float* x, float* out, int rows, cudaStream_t st, std::string& err) {
         namespace mmq = basalt::prefill::mmq;
+        if (packed_dense_ && !shared) return failure(err, "TP heads own output B");
         if (!st || rows <= 0 || rows > (prompt ? Cap : 64) || il < 0 || il >= (int) clamp_.size())
             return failure(err, "invalid projection");
         const kernels::PdlScope no_pdl(false);

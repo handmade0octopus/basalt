@@ -88,7 +88,7 @@ static void heads(const Pack& pack,core::Loader& loader) {
     core::LoadPlan plan;
     std::string err;
     int file=plan.file(pack.gguf_path);
-    need(pair.plan(pack,cards,0,file,plan,err),err);
+    need(pair.plan(pack,cards,0,file,plan,err,true),err);
     need(split.plan(pack,file,plan,err),err);
     need(loader.run(plan,err) && pair.attach(err),err);
     for (int il:{0,2,39}) {
